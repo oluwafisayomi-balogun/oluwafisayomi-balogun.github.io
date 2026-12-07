@@ -102,11 +102,6 @@
         <a href="/projects/">/Projects</a>
         <a href="#about">/About</a>
         <a href="#contact">/Contact</a>
-        <a
-          href="https://docs.google.com/document/d/1QqSWtludBeXAiuuygdmcABMainnRWDTpi7isFsTmQqs/view"
-          target="_blank" rel="noopener"
-          >/Résumé</a
-        >
         <button class="theme-toggle" aria-label="Toggle theme" type="button">
           <svg
             class="icon-sun"
@@ -149,11 +144,6 @@
       <a href="/projects/">/Projects</a>
       <a href="#about">/About</a>
       <a href="#contact">/Contact</a>
-      <a
-        href="https://docs.google.com/document/d/1QqSWtludBeXAiuuygdmcABMainnRWDTpi7isFsTmQqs/view"
-        target="_blank" rel="noopener"
-        >/Résumé</a
-      >
       <button class="theme-toggle" aria-label="Toggle theme" type="button">
         <svg
           class="icon-sun"
@@ -223,7 +213,7 @@
     <!-- =============================================
       PROJECTS SECTION (homepage teaser)
       Row-list of the top 4 most complex/useful projects.
-      Full catalog of all 7 lives on projects/index.html.
+      Full catalog of all 8 lives on projects/index.html.
       Each row is an <a> tag — whole row is clickable.
       TO ADD A PROJECT: duplicate a .project-row block, and also
       add it to projects/index.html so it appears in the full catalog.
@@ -232,6 +222,22 @@
       <div class="section-label reveal">~/projects</div>
 
       <div class="project-list">
+        <a
+          href="/projects/queue-guard/"
+          class="project-row project-row--page reveal"
+        >
+          <div class="project-row-main">
+            <div class="project-row-title">Queue Guard</div>
+            <div class="project-row-desc">
+              Flags sold-out products, moved events and dead links in
+              scheduled Buffer posts before they publish.
+            </div>
+            <div class="project-row-stack">
+              Node.js · Express · PostgreSQL · Vercel · Buffer API
+            </div>
+          </div>
+        </a>
+
         <a
           href="/projects/lagos-ferry-map/"
           class="project-row project-row--page reveal"
@@ -270,33 +276,17 @@
         </a>
 
         <a
-          href="/projects/bc-fun-bet-automation/"
+          href="/projects/baseline/"
           class="project-row project-row--page reveal"
         >
           <div class="project-row-main">
-            <div class="project-row-title">bc.fun Sports Bet Automation</div>
+            <div class="project-row-title">Baseline <span class="project-tag">In progress</span></div>
             <div class="project-row-desc">
-              Places single and combo bets on bc.fun through a
-              reverse-engineered API.
+              Scans about 150 NGX stocks and ETFs and tracks my portfolio
+              against my investing rules.
             </div>
             <div class="project-row-stack">
-              Python · REST APIs · Chrome DevTools
-            </div>
-          </div>
-        </a>
-
-        <a
-          href="/projects/exchange-rate-telegram-bot/"
-          class="project-row project-row--page reveal"
-        >
-          <div class="project-row-main">
-            <div class="project-row-title">Exchange Rate Telegram Bot</div>
-            <div class="project-row-desc">
-              Telegram bot for on-demand exchange rates and a daily rate
-              broadcast.
-            </div>
-            <div class="project-row-stack">
-              Python · aiogram · PostgreSQL (Neon) · APScheduler · Fly.io
+              Python · JavaScript · Supabase (Postgres, Auth, RLS)
             </div>
           </div>
         </a>
@@ -331,7 +321,7 @@
         </p>
         <p>
           When I'm not coding or working, I'm probably watching a movie.
-          Running is my midlife-crisis hobby. I'm also deep into chess<span
+          I'm also deep into chess<span
             id="chess-live"
             >, and my current rating, pulled live from the chess.com API, is
             <a
@@ -564,12 +554,6 @@
             target="_blank"
             class="contact-link"
             >↗ Upwork</a
-          >
-          <a
-            href="https://docs.google.com/document/d/1QqSWtludBeXAiuuygdmcABMainnRWDTpi7isFsTmQqs/view"
-            target="_blank" rel="noopener"
-            class="contact-link"
-            >↗ Résumé</a
           >
         </div>
       </div>
