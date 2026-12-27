@@ -5,115 +5,92 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projects · Oluwafisayomi Balogun</title>
     <meta name="description" content="All projects by Oluwafisayomi Balogun, self-taught backend developer and data engineer based in Nigeria. Python, data pipelines, APIs." />
+    <link rel="canonical" href="https://fisayo.dev/projects/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Oluwafisayomi Balogun" />
     <meta property="og:title" content="Projects · Oluwafisayomi Balogun" />
-    <meta
-      property="og:description"
-      content="All projects by Oluwafisayomi Balogun, self-taught backend developer and data engineer based in Nigeria. Python, data pipelines, APIs."
-    />
-    <meta property="og:url" content="https://fisayo.dev/projects" />
-    <meta property="og:image" content="https://fisayo.dev/og-image.png" />
+    <meta property="og:description" content="All projects by Oluwafisayomi Balogun, self-taught backend developer and data engineer based in Nigeria. Python, data pipelines, APIs." />
+    <meta property="og:url" content="https://fisayo.dev/projects/" />
+    <meta property="og:image" content="https://fisayo.dev/og/projects.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Oluwafisayomi Balogun's portfolio homepage: Backend &amp; data engineer."
-    />
+    <meta property="og:image:alt" content="Projects · Oluwafisayomi Balogun" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://fisayo.dev/og-image.png" />
-    <meta name="twitter:title" content="Projects · Oluwafisayomi Balogun" />
-    <meta
-      name="twitter:description"
-      content="All projects by Oluwafisayomi Balogun, self-taught backend developer and data engineer based in Nigeria. Python, data pipelines, APIs."
-    />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <!-- =============================================
-      FONT
-      DM Mono → the one typeface used across the whole site.
-      Self-hosted (fonts/, @font-face in styles.css) rather than
-      loaded from Google Fonts: that stylesheet blocked first paint
-      on two extra connections, which on mobile data meant seconds
-      of the previous page staying on screen after a tap.
-      Preloading the regular weight lets it arrive with the CSS.
-    ============================================= -->
-    <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- All styles live in css/styles.css -->
+    <!-- DM Mono is self-hosted (fonts/, @font-face in styles.css), so no
+         other site can delay first paint. Preloading the regular weight
+         lets it arrive with the CSS. -->
+    <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/styles.css" />
 
-    <!-- Set the theme before first paint, so there's no flash of the
-         wrong theme while js/main.js (loaded at end of body) runs. -->
+    <!-- Set the theme before first paint, so the wrong one never flashes.
+         Reading localStorage throws when a browser blocks site data. -->
     <script>
       (function () {
-        document.documentElement.classList.add('js');
-        var saved = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.add("js");
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
+    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- =============================================
-      NAVIGATION
-      Same markup as index.html, with root-relative anchors (/#about).
-    ============================================= -->
-    <nav id="nav">
+    <!-- NAVIGATION: the same on every page. Links on desktop, hamburger on mobile. -->
+    <nav id="nav" aria-label="Main">
       <a class="nav-logo" href="/">~/fisayo</a>
-
-      <!-- Desktop nav links (hidden on mobile via CSS) -->
       <div class="nav-links">
         <a href="/projects/" aria-current="page">/Projects</a>
         <a href="/#about">/About</a>
         <a href="/#contact">/Contact</a>
         <button class="theme-toggle" aria-label="Toggle theme" type="button">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="theme-toggle-label">Theme</span>
         </button>
       </div>
-
-      <!-- Hamburger button (only visible on mobile via CSS) -->
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span>
         <span></span>
         <span></span>
       </button>
     </nav>
-
-      <!-- Mobile menu panel — toggled by hamburger button via JS -->
     <div class="mobile-menu" id="mobileMenu">
       <a href="/projects/" aria-current="page">/Projects</a>
       <a href="/#about">/About</a>
       <a href="/#contact">/Contact</a>
       <button class="theme-toggle" aria-label="Toggle theme" type="button">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <span class="theme-toggle-label">Theme</span>
       </button>
     </div>
 
-    <!-- =============================================
-      PAGE HEADER
-      Back-link to home + page title + short intro.
-    ============================================= -->
+    <main id="main">
     <section>
-      <a href="/" class="page-back reveal">← Home</a>
-      <h1 class="page-heading reveal">Projects</h1>
-      <p class="page-sub reveal">
+      <a href="/" class="page-back">← Home</a>
+      <h1 class="page-heading">Projects</h1>
+      <p class="page-sub">
         Work, side projects, and things I built to learn something new.
       </p>
 
-      <!-- =============================================
-        FULL PROJECT LIST. The first 4 rows must match the
-        homepage's featured teaser in index.html, same order.
-        TO ADD A PROJECT: duplicate a .project-row block.
-      ============================================= -->
-      <div class="project-list">
+      <!-- FULL PROJECT LIST. The first 4 rows match the homepage, same order.
+           TO ADD A PROJECT: duplicate a .project-row block. The filter and
+           the project counts on the homepage read the .project-row-stack
+           line, so there is nothing else to update.
+           Then run: python3 _tools/check_site.py -->
+      <div class="filter" data-filter hidden>
+        <div class="chips" role="group" aria-label="Filter by tool"></div>
+        <p class="filter-count" role="status"></p>
+      </div>
 
-        <!-- ============ LIVE PROJECTS (real links) — hardest to easiest ============ -->
+      <div class="project-list">
 
         <a href="/projects/queue-guard/" class="project-row project-row--page reveal">
           <div class="project-row-main">
@@ -217,18 +194,11 @@
 
       </div>
     </section>
+    </main>
 
-    <!-- =============================================
-      FOOTER
-      Edit: name, year, tagline.
-    ============================================= -->
     <footer>
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
+      <a href="/privacy/">Privacy</a>
     </footer>
-
-    <!-- Script at end of <body> so all HTML elements
-         exist before JS tries to query them. -->
-    <script src="/js/main.js"></script>
-
   </body>
 </html>

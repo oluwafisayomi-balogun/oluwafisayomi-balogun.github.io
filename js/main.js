@@ -1,81 +1,31 @@
 /* ================================================================
-   FISAYO BALOGUN — PORTFOLIO JAVASCRIPT
+   FISAYO BALOGUN PORTFOLIO JAVASCRIPT
    File: js/main.js
 
    TABLE OF CONTENTS
    -----------------
-   0.  Preloader
-   1.  Scroll to top on load
+   1.  Logo
    2.  Nav scroll behaviour
    3.  Hamburger menu (mobile)
    4.  Theme toggle (light/dark)
    5.  Scroll reveal
-   6.  Featured projects drift check
+   6.  Tools and projects
    7.  Live chess.com rating
    8.  GitHub contribution graph
    9.  Lagos local time
    10. Footer year
    11. Page-leave loading bar
+   12. Copy the email address
 
-   NOTE: This script is at the END of <body> in index.html.
-   All HTML elements exist before this code runs, so
-   document.getElementById() always finds what it's looking for.
+   Loaded with `defer` from every page, so the HTML is ready before
+   this runs. js/ferry.js and js/rates.js belong to single pages.
 ================================================================ */
 
 
 /* ================================================================
-   0. PRELOADER
-   Shown on the first page load of a browsing session, then again
-   only after 15 minutes have passed — not on refreshes or internal
-   link clicks between pages (e.g. /projects -> /#about), which
-   would replay it annoyingly.
+   1. LOGO
 ================================================================ */
-const preloader = document.getElementById('preloader');
-
-if (preloader) {
-  const REPLAY_AFTER_MS = 15 * 60 * 1000;
-  let lastShown = 0;
-  try {
-    lastShown = Number(sessionStorage.getItem('preloaderShownAt')) || 0;
-  } catch (e) {}
-  const recentlyShown = Date.now() - lastShown < REPLAY_AFTER_MS;
-
-  if (recentlyShown) {
-    preloader.remove();
-  } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    preloader.remove();
-  } else {
-    try {
-      sessionStorage.setItem('preloaderShownAt', String(Date.now()));
-    } catch (e) {}
-    const MIN_DISPLAY_MS = 2450;
-    const shownAt = Date.now();
-
-    const hidePreloader = () => {
-      const remaining = MIN_DISPLAY_MS - (Date.now() - shownAt);
-      setTimeout(() => {
-        preloader.classList.add('is-hidden');
-        preloader.addEventListener('transitionend', () => preloader.remove(), { once: true });
-      }, Math.max(0, remaining));
-    };
-
-    if (document.readyState === 'complete') {
-      hidePreloader();
-    } else {
-      window.addEventListener('load', hidePreloader);
-    }
-  }
-}
-
-
-/* ================================================================
-   1. SCROLL TO TOP ON LOAD
-   Forces the page to start at the top on every load/refresh.
-   Browsers sometimes remember scroll position — this overrides that.
-================================================================ */
-window.scrollTo(0, 0);
-
-/* On the homepage, clicking the logo should just scroll to top —
+/* On the homepage, clicking the logo should just scroll to top,
    not navigate to "/" again (full reload) or leave a stray "#"
    in the URL. */
 const navLogo = document.querySelector('.nav-logo');
@@ -98,9 +48,9 @@ if (navLogo && (location.pathname === '/' || location.pathname === '/index.html'
 ================================================================ */
 const nav = document.getElementById('nav');
 
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
-});
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll(); // the browser may restore a scrolled position
 
 
 /* ================================================================
@@ -148,16 +98,16 @@ document.addEventListener('keydown', (e) => {
 /* ================================================================
    4. THEME TOGGLE (LIGHT/DARK)
    Sets data-theme="dark" on <html> when active. CSS variables in
-   styles.css read that attribute — see :root[data-theme="dark"].
+   styles.css read that attribute: see :root[data-theme="dark"].
 
    The INITIAL theme (saved choice → OS preference → light) is
    applied by a small inline script in <head>, before this file
-   loads — that avoids a flash of the wrong theme on page load.
+   loads: that avoids a flash of the wrong theme on page load.
    This section only handles the click toggle.
 
    Every element with class "theme-toggle" flips the theme when
    clicked (there's one in the desktop nav and one in the mobile
-   menu — both stay in sync since they just read/set the same
+   menu: both stay in sync since they just read/set the same
    <html> attribute).
 ================================================================ */
 const root = document.documentElement;
@@ -168,7 +118,7 @@ document.querySelectorAll('.theme-toggle').forEach((btn) => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     const applyTheme = () => {
       root.dataset.theme = next;
-      localStorage.setItem('theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
     };
 
     // Circular reveal that grows from the clicked button.
@@ -216,7 +166,7 @@ document.querySelectorAll('.theme-toggle').forEach((btn) => {
    Adds .visible when the element enters the viewport.
    CSS transitions in styles.css do the actual animation.
 
-   threshold: 0 — triggers as soon as any part of the element enters
+   threshold: 0: triggers as soon as any part of the element enters
    the viewport. (A % threshold made tall blocks, like the stack grid
    on mobile, wait far too long to appear.)
 
@@ -224,11 +174,11 @@ document.querySelectorAll('.theme-toggle').forEach((btn) => {
    elements enter the viewport at the same time.
 
    Elements already on screen when the page loads (e.g. the whole top
-   of /projects) skip the animation entirely — dropping .reveal before
+   of /projects) skip the animation entirely: dropping .reveal before
    first paint means they show up with the page instead of fading in
    after it, which read as the page lagging.
 
-   unobserve() stops watching after reveal — animates only once.
+   unobserve() stops watching after reveal: animates only once.
 ================================================================ */
 const revealObserver = new IntersectionObserver((entries) => {
   // Count only entering elements: `entries` also holds ones that just
@@ -258,56 +208,98 @@ document.querySelectorAll('.reveal').forEach((el) => {
 
 
 /* ================================================================
-   6. FEATURED PROJECTS DRIFT CHECK (homepage only)
-   The homepage's featured project-list is hand-maintained and must
-   always mirror the first N rows of projects/index.html, in the same
-   order. Nothing else catches it if they fall out of sync, so this
-   fetches /projects at runtime and compares titles, warning loudly
-   (not just in the console) if they don't match.
-
-   Gated on #projects existing — only index.html has that id.
-   Fails silently on file:// (fetch is blocked cross-file there); it
-   only ever runs for real once the site is actually served over http.
+   6. TOOLS AND PROJECTS
+   The .project-row-stack line under each project is the only place
+   its tools are written down. toolsIn() reads that line, and two
+   things use it:
+   - /projects/ gets filter buttons, and ?tool=python opens it filtered
+   - the homepage's ~/stack tags get a project count and link there
 ================================================================ */
-const homepageProjectsSection = document.getElementById('projects');
-if (homepageProjectsSection) {
-  const featuredTitles = Array.from(
-    homepageProjectsSection.querySelectorAll('.project-row-title')
-  ).map((el) => el.textContent.trim());
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+// "PostgreSQL (Neon)" is PostgreSQL. "Supabase (Postgres, Auth, RLS)"
+// is Supabase and PostgreSQL.
+function toolsIn(row) {
+  const line = row.querySelector('.project-row-stack');
+  const tools = new Map();
+  (line ? line.textContent : '').split('·').forEach((part) => {
+    const name = part.replace(/\(.*?\)/g, '').trim();
+    if (name) tools.set(slug(name), name);
+    if (/\(.*postgres/i.test(part)) tools.set('postgresql', 'PostgreSQL');
+  });
+  return tools;
+}
+
+const filterBox = document.querySelector('[data-filter]');
+if (filterBox) {
+  const rows = [...document.querySelectorAll('.project-list .project-row')].map((el) => ({ el, tools: toolsIn(el) }));
+  const chips = filterBox.querySelector('.chips');
+  const count = filterBox.querySelector('.filter-count');
+  const wanted = slug(new URLSearchParams(location.search).get('tool') || '');
+
+  const uses = new Map();
+  rows.forEach(({ tools }) => tools.forEach((name, id) => {
+    uses.set(id, { name, n: (uses.get(id) ? uses.get(id).n : 0) + 1 });
+  }));
+
+  const apply = (id) => {
+    let n = 0;
+    rows.forEach(({ el, tools }) => {
+      el.hidden = Boolean(id) && !tools.has(id);
+      if (!el.hidden) n++;
+    });
+    chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === id)));
+    count.textContent = id
+      ? n + (n === 1 ? ' project uses ' : ' projects use ') + uses.get(id).name
+      : n + ' projects';
+  };
+
+  // Tools used once stay out of the buttons unless the link asked for one.
+  const shown = [...uses].filter(([id, u]) => u.n > 1 || id === wanted)
+    .sort((a, b) => b[1].n - a[1].n || a[1].name.localeCompare(b[1].name));
+  [['', { name: 'All' }], ...shown].forEach(([id, { name }]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.dataset.tool = id;
+    b.textContent = name;
+    b.addEventListener('click', () => {
+      apply(id);
+      history.replaceState(null, '', id ? '?tool=' + id : location.pathname);
+    });
+    chips.append(b);
+  });
+  filterBox.hidden = false;
+  apply(uses.has(wanted) ? wanted : '');
+}
+
+const toolTags = document.querySelectorAll('.tool-tag');
+if (toolTags.length) {
   fetch('/projects/')
-    .then((res) => res.text())
+    .then((res) => { if (!res.ok) throw new Error(res.status); return res.text(); })
     .then((html) => {
-      const fullList = new DOMParser().parseFromString(html, 'text/html');
-      const topTitles = Array.from(
-        fullList.querySelectorAll('.project-row-title')
-      )
-        .slice(0, featuredTitles.length)
-        .map((el) => el.textContent.trim());
-
-      const inSync =
-        featuredTitles.length === topTitles.length &&
-        featuredTitles.every((title, i) => title === topTitles[i]);
-
-      if (!inSync) {
-        console.warn(
-          '[projects out of sync] Homepage featured projects must match ' +
-            'the top of /projects, in order.\n' +
-            'Homepage: ' + featuredTitles.join(' | ') + '\n' +
-            '/projects: ' + topTitles.join(' | ')
-        );
-
-        const banner = document.createElement('div');
-        banner.textContent =
-          '⚠ Featured projects are out of sync with /projects — see console.';
-        banner.style.cssText =
-          'position:fixed;bottom:0;left:0;right:0;z-index:9999;' +
-          'background:#c0392b;color:#fff;font:14px var(--font-mono, monospace);' +
-          'padding:10px 16px;text-align:center;';
-        document.body.appendChild(banner);
-      }
+      const uses = {};
+      new DOMParser().parseFromString(html, 'text/html').querySelectorAll('.project-row').forEach((row) => {
+        toolsIn(row).forEach((name, id) => { uses[id] = (uses[id] || 0) + 1; });
+      });
+      toolTags.forEach((tag) => {
+        const name = tag.textContent.trim();
+        const n = uses[slug(name)];
+        if (!n) return;
+        const link = document.createElement('a');
+        link.className = tag.className;
+        link.href = '/projects/?tool=' + slug(name);
+        link.setAttribute('aria-label', name + ', used in ' + n + (n === 1 ? ' project' : ' projects'));
+        link.append(...tag.childNodes);
+        const num = document.createElement('span');
+        num.className = 'tool-count';
+        num.textContent = n;
+        link.append(num);
+        tag.replaceWith(link);
+      });
+      document.querySelector('.stack-note').hidden = false;
     })
-    .catch(() => {});
+    .catch(() => {}); // the plain tags stay
 }
 
 
@@ -484,7 +476,7 @@ document.querySelectorAll('.footer-year').forEach(function (el) {
    11. PAGE-LEAVE LOADING BAR
    On a slow mobile connection the old page can sit on screen for a
    few seconds after tapping a link to another page, with the
-   browser's own progress bar barely moving — so people tap again.
+   browser's own progress bar barely moving: so people tap again.
    This shows an animated bar at the top the instant they tap.
 
    Only for same-site links to a different page: not new tabs,
@@ -511,3 +503,25 @@ document.querySelectorAll('.footer-year').forEach(function (el) {
     root.classList.remove('is-leaving');
   });
 })();
+
+
+/* ================================================================
+   12. COPY THE EMAIL ADDRESS
+   For visitors whose browser has no email app set up. The button is
+   hidden in the HTML and only shown where copying can work.
+================================================================ */
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  if (!navigator.clipboard) return;
+  const text = btn.textContent;
+  let timer;
+  btn.hidden = false;
+  btn.setAttribute('aria-live', 'polite');
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.dataset.copy).then(
+      () => { btn.textContent = 'Copied'; },
+      () => { btn.textContent = btn.dataset.copy; } // blocked: show it to select by hand
+    );
+    clearTimeout(timer);
+    timer = setTimeout(() => { btn.textContent = text; }, 2500);
+  });
+});

@@ -4,167 +4,84 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Queue Guard · Oluwafisayomi Balogun</title>
-    <meta
-      name="description"
-      content="A watchdog for scheduled Buffer posts. It flags sold-out products, moved events, dead links and stale dates before a post goes out."
-    />
+    <meta name="description" content="A watchdog for scheduled Buffer posts. It flags sold-out products, moved events, dead links and stale dates before a post goes out." />
+    <link rel="canonical" href="https://fisayo.dev/projects/queue-guard/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Oluwafisayomi Balogun" />
     <meta property="og:title" content="Queue Guard · Oluwafisayomi Balogun" />
-    <meta
-      property="og:description"
-      content="A watchdog for scheduled Buffer posts. It flags sold-out products, moved events, dead links and stale dates before a post goes out."
-    />
-    <meta property="og:url" content="https://fisayo.dev/projects/queue-guard" />
-    <meta property="og:image" content="https://fisayo.dev/og-image.png" />
+    <meta property="og:description" content="A watchdog for scheduled Buffer posts. It flags sold-out products, moved events, dead links and stale dates before a post goes out." />
+    <meta property="og:url" content="https://fisayo.dev/projects/queue-guard/" />
+    <meta property="og:image" content="https://fisayo.dev/og/queue-guard.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Queue Guard · Oluwafisayomi Balogun" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://fisayo.dev/og-image.png" />
-    <meta name="twitter:title" content="Queue Guard · Oluwafisayomi Balogun" />
-    <meta
-      name="twitter:description"
-      content="A watchdog for scheduled Buffer posts. It flags sold-out products, moved events, dead links and stale dates before a post goes out."
-    />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <!-- =============================================
-      FONT
-      DM Mono → the one typeface used across the whole site.
-      Self-hosted (fonts/, @font-face in styles.css) rather than
-      loaded from Google Fonts: that stylesheet blocked first paint
-      on two extra connections, which on mobile data meant seconds
-      of the previous page staying on screen after a tap.
-      Preloading the regular weight lets it arrive with the CSS.
-    ============================================= -->
-    <link
-      rel="preload"
-      href="/fonts/dm-mono-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- All styles live in css/styles.css -->
+    <!-- DM Mono is self-hosted (fonts/, @font-face in styles.css), so no
+         other site can delay first paint. Preloading the regular weight
+         lets it arrive with the CSS. -->
+    <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/styles.css" />
 
-    <!-- Set the theme before first paint, so there's no flash of the
-         wrong theme while js/main.js (loaded at end of body) runs. -->
+    <!-- Set the theme before first paint, so the wrong one never flashes.
+         Reading localStorage throws when a browser blocks site data. -->
     <script>
       (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.classList.add("js");
-        var saved = localStorage.getItem("theme");
-        var prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
-        document.documentElement.dataset.theme =
-          saved || (prefersDark ? "dark" : "light");
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
+    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
-    <!-- =============================================
-      NAVIGATION
-      Same markup as index.html, with root-relative anchors (/#about).
-    ============================================= -->
-    <nav id="nav">
-      <a class="nav-logo" href="/">~/fisayo</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-      <!-- Desktop nav links (hidden on mobile via CSS) -->
+    <!-- NAVIGATION: the same on every page. Links on desktop, hamburger on mobile. -->
+    <nav id="nav" aria-label="Main">
+      <a class="nav-logo" href="/">~/fisayo</a>
       <div class="nav-links">
         <a href="/projects/" aria-current="page">/Projects</a>
         <a href="/#about">/About</a>
         <a href="/#contact">/Contact</a>
         <button class="theme-toggle" aria-label="Toggle theme" type="button">
-          <svg
-            class="icon-sun"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <circle cx="12" cy="12" r="4" />
-            <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-            />
-          </svg>
-          <svg
-            class="icon-moon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="theme-toggle-label">Theme</span>
         </button>
       </div>
-
-      <!-- Hamburger button (only visible on mobile via CSS) -->
-      <button
-        class="hamburger"
-        id="hamburger"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        aria-controls="mobileMenu"
-      >
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span>
         <span></span>
         <span></span>
       </button>
     </nav>
-
-    <!-- Mobile menu panel — toggled by hamburger button via JS -->
     <div class="mobile-menu" id="mobileMenu">
       <a href="/projects/" aria-current="page">/Projects</a>
       <a href="/#about">/About</a>
       <a href="/#contact">/Contact</a>
       <button class="theme-toggle" aria-label="Toggle theme" type="button">
-        <svg
-          class="icon-sun"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path
-            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-          />
-        </svg>
-        <svg
-          class="icon-moon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <span class="theme-toggle-label">Theme</span>
       </button>
     </div>
 
-    <!-- =============================================
-      PROJECT DETAIL
-      Generated from the same template as the other project pages.
-    ============================================= -->
+    <main id="main">
     <section class="detail">
-      <a href="/projects/" class="page-back reveal">← Projects</a>
-      <h1 class="page-heading reveal">Queue Guard</h1>
-      <p class="page-sub reveal">
+      <a href="/projects/" class="page-back">← Projects</a>
+      <h1 class="page-heading">Queue Guard</h1>
+      <p class="page-sub">
         A watchdog for scheduled Buffer posts. It flags sold-out products, moved
         events, dead links and stale dates before a post goes out.
       </p>
 
-      <div class="detail-actions reveal">
+      <div class="detail-actions">
         <a
           href="https://queue-guard.vercel.app"
           class="btn btn-ghost"
@@ -179,16 +96,12 @@
           rel="noopener"
           >Watch the demo</a
         >
-        <a
-          href="https://github.com/oluwafisayomi-balogun/queue-guard"
-          class="btn btn-ghost"
-          target="_blank"
-          rel="noopener"
-          >View on GitHub</a
-        >
+        <!-- Add when the repo is public (it returned 404 on 27 Dec 2026):
+        <a href="https://github.com/oluwafisayomi-balogun/queue-guard" class="btn btn-ghost" target="_blank" rel="noopener">View on GitHub</a>
+        -->
       </div>
 
-      <dl class="detail-facts reveal">
+      <dl class="detail-facts">
         <div>
           <dt>Role</dt>
           <dd>Solo project, built for the Buffer Commit contest</dd>
@@ -201,7 +114,13 @@
         </div>
       </dl>
 
-      <div class="detail-body reveal">
+      <figure class="shot">
+          <img src="/images/queue-guard-dashboard-800.webp" srcset="/images/queue-guard-dashboard-800.webp 800w, /images/queue-guard-dashboard-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 120px), 1240px" width="1600" height="1000" alt="Queue Guard dashboard listing four errors and two warnings in a queue of six posts, beside a week timeline" />
+        <figcaption>The dashboard after a scan. The shop and its posts are a made-up sample.</figcaption>
+      </figure>
+
+
+      <div class="detail-body">
         <h2>Problem</h2>
         <p>
           Social posts are scheduled days or weeks ahead, and Buffer publishes
@@ -212,6 +131,13 @@
         </p>
 
         <h2>Solution</h2>
+        <ol class="flow" aria-label="How a scan works">
+          <li><b>Buffer queue</b><span>read in one or two API calls</span></li>
+          <li><b>Links</b><span>every one opened and read</span></li>
+          <li><b>Checks</b><span>six kinds of problem</span></li>
+          <li><b>You</b><span>see the change and confirm it</span></li>
+          <li><b>Buffer</b><span>updated with the fix</span></li>
+        </ol>
         <dl class="detail-facts detail-stages">
           <div>
             <dt>Source</dt>
@@ -255,21 +181,30 @@
           </div>
         </dl>
 
+        <figure class="shot">
+          <img src="/images/queue-guard-fix-800.webp" srcset="/images/queue-guard-fix-800.webp 800w, /images/queue-guard-fix-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 120px), 1240px" width="1600" height="1000" alt="Queue Guard fix window for a sale that ends before the post goes out, offering to edit, reschedule, park or delete it" />
+        <figcaption>Fixing a post that goes out after the sale it mentions has ended.</figcaption>
+      </figure>
+
+        <h2>Hardest parts</h2>
+        <ul>
+          <li>Buffer's refresh tokens work once, and sending one twice cancels the whole connection. The browser and the daily check can both need a new token at the same moment, so each refresh happens under a Postgres row lock and is saved before the lock is released.</li>
+          <li>The links in a post could point anywhere, including at private servers. The fetcher checks every address a link resolves to, refuses private ones, and stops after five redirects or 2 MB.</li>
+        </ul>
+
         <h2>Result</h2>
         <p>Live, and entered in Buffer Commit.</p>
       </div>
+    
+      <nav class="detail-next" aria-label="More projects">
+        <a href="/projects/lagos-ferry-map/" rel="next"><span>Next</span>Lagos Ferry Map</a>
+      </nav>
     </section>
+    </main>
 
-    <!-- =============================================
-      FOOTER
-      Edit: name, year, tagline.
-    ============================================= -->
     <footer>
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
+      <a href="/privacy/">Privacy</a>
     </footer>
-
-    <!-- Script at end of <body> so all HTML elements
-         exist before JS tries to query them. -->
-    <script src="/js/main.js"></script>
   </body>
 </html>

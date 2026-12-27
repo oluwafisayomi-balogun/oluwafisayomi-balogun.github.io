@@ -5,110 +5,118 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Exchange Rate Telegram Bot · Oluwafisayomi Balogun</title>
     <meta name="description" content="A Telegram bot that gives current exchange rates, Nigerian naira included, and sends a daily rate message to subscribers." />
+    <link rel="canonical" href="https://fisayo.dev/projects/exchange-rate-telegram-bot/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Oluwafisayomi Balogun" />
     <meta property="og:title" content="Exchange Rate Telegram Bot · Oluwafisayomi Balogun" />
     <meta property="og:description" content="A Telegram bot that gives current exchange rates, Nigerian naira included, and sends a daily rate message to subscribers." />
-    <meta property="og:url" content="https://fisayo.dev/projects/exchange-rate-telegram-bot" />
-    <meta property="og:image" content="https://fisayo.dev/og-image.png" />
+    <meta property="og:url" content="https://fisayo.dev/projects/exchange-rate-telegram-bot/" />
+    <meta property="og:image" content="https://fisayo.dev/og/exchange-rate-telegram-bot.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Exchange Rate Telegram Bot · Oluwafisayomi Balogun" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://fisayo.dev/og-image.png" />
-    <meta name="twitter:title" content="Exchange Rate Telegram Bot · Oluwafisayomi Balogun" />
-    <meta name="twitter:description" content="A Telegram bot that gives current exchange rates, Nigerian naira included, and sends a daily rate message to subscribers." />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <!-- =============================================
-      FONT
-      DM Mono → the one typeface used across the whole site.
-      Self-hosted (fonts/, @font-face in styles.css) rather than
-      loaded from Google Fonts: that stylesheet blocked first paint
-      on two extra connections, which on mobile data meant seconds
-      of the previous page staying on screen after a tap.
-      Preloading the regular weight lets it arrive with the CSS.
-    ============================================= -->
-    <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- All styles live in css/styles.css -->
+    <!-- DM Mono is self-hosted (fonts/, @font-face in styles.css), so no
+         other site can delay first paint. Preloading the regular weight
+         lets it arrive with the CSS. -->
+    <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/styles.css" />
 
-    <!-- Set the theme before first paint, so there's no flash of the
-         wrong theme while js/main.js (loaded at end of body) runs. -->
+    <!-- Set the theme before first paint, so the wrong one never flashes.
+         Reading localStorage throws when a browser blocks site data. -->
     <script>
       (function () {
-        document.documentElement.classList.add('js');
-        var saved = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.add("js");
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
+    <script src="/js/main.js" defer></script>
+    <script src="/js/rates.js" defer></script>
   </head>
 
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- =============================================
-      NAVIGATION
-      Same markup as index.html, with root-relative anchors (/#about).
-    ============================================= -->
-    <nav id="nav">
+    <!-- NAVIGATION: the same on every page. Links on desktop, hamburger on mobile. -->
+    <nav id="nav" aria-label="Main">
       <a class="nav-logo" href="/">~/fisayo</a>
-
-      <!-- Desktop nav links (hidden on mobile via CSS) -->
       <div class="nav-links">
         <a href="/projects/" aria-current="page">/Projects</a>
         <a href="/#about">/About</a>
         <a href="/#contact">/Contact</a>
         <button class="theme-toggle" aria-label="Toggle theme" type="button">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="theme-toggle-label">Theme</span>
         </button>
       </div>
-
-      <!-- Hamburger button (only visible on mobile via CSS) -->
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span>
         <span></span>
         <span></span>
       </button>
     </nav>
-
-      <!-- Mobile menu panel — toggled by hamburger button via JS -->
     <div class="mobile-menu" id="mobileMenu">
       <a href="/projects/" aria-current="page">/Projects</a>
       <a href="/#about">/About</a>
       <a href="/#contact">/Contact</a>
       <button class="theme-toggle" aria-label="Toggle theme" type="button">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <span class="theme-toggle-label">Theme</span>
       </button>
     </div>
 
-    <!-- =============================================
-      PROJECT DETAIL
-      Generated from the same template as the other project pages.
-    ============================================= -->
+    <main id="main">
     <section class="detail">
-      <a href="/projects/" class="page-back reveal">← Projects</a>
-      <h1 class="page-heading reveal">Exchange Rate Telegram Bot</h1>
-      <p class="page-sub reveal">A Telegram bot that gives current exchange rates, Nigerian naira included, and sends a daily rate message to subscribers.</p>
+      <a href="/projects/" class="page-back">← Projects</a>
+      <h1 class="page-heading">Exchange Rate Telegram Bot</h1>
+      <p class="page-sub">A Telegram bot that gives current exchange rates, Nigerian naira included, and sends a daily rate message to subscribers.</p>
 
-      <div class="detail-actions reveal">
+      <div class="detail-actions">
         <a href="https://t.me/RateFetchBot" class="btn btn-ghost" target="_blank" rel="noopener">Open the bot</a>
         <a href="https://github.com/oluwafisayomi-balogun/ExchangeRateTelegramBot" class="btn btn-ghost" target="_blank" rel="noopener">View on GitHub</a>
       </div>
 
-      <dl class="detail-facts reveal">
+      <dl class="detail-facts">
           <div><dt>Role</dt><dd>Solo project</dd></div>
           <div><dt>Stack</dt><dd>Python, aiogram, asyncpg, PostgreSQL (Neon), APScheduler, Docker, Fly.io</dd></div>
       </dl>
 
-      <div class="detail-body reveal">
+      <section class="rates" data-rates aria-labelledby="rates-title">
+        <h2 id="rates-title">Try the rates here</h2>
+        <p>These come from the same source as the bot, in the same format as its messages. Pick a base currency.</p>
+        <div class="chips">
+          <button type="button" class="chip" data-base="USD" aria-pressed="false">USD</button>
+          <button type="button" class="chip" data-base="EUR" aria-pressed="false">EUR</button>
+          <button type="button" class="chip" data-base="GBP" aria-pressed="false">GBP</button>
+          <button type="button" class="chip" data-base="JPY" aria-pressed="false">JPY</button>
+          <button type="button" class="chip" data-base="CAD" aria-pressed="false">CAD</button>
+          <button type="button" class="chip" data-base="AUD" aria-pressed="false">AUD</button>
+          <button type="button" class="chip" data-base="NGN" aria-pressed="false">NGN</button>
+        </div>
+        <div class="rates-out" data-rates-out role="status"></div>
+        <p class="detail-note"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a>. They update once a day.</p>
+      </section>
+
+
+      <div class="detail-body">
           <h2>Problem</h2>
           <p>Checking a naira rate means leaving the app you are in for a website, and the ECB rates, a common free source, have no naira at all.</p>
 
           <h2>Solution</h2>
+        <ol class="flow" aria-label="How the bot works">
+          <li><b>open.er-api</b><span>rates that include the naira</span></li>
+          <li><b>Rate service</b><span>fetches and formats</span></li>
+          <li><b>Bot</b><span>aiogram, on Fly.io</span></li>
+          <li><b>Telegram</b><span>on demand, or daily at 07:00 UTC</span></li>
+        </ol>
           <dl class="detail-facts detail-stages">
             <div><dt>Interface</dt><dd>A Telegram bot built with aiogram: <code>/start</code>, <code>/rates</code> and inline buttons for 17 base currencies</dd></div>
             <div><dt>Rates</dt><dd>open.er-api, which includes NGN</dd></div>
@@ -117,22 +125,26 @@
             <div><dt>Hosting</dt><dd>A Docker image on a single Fly.io machine</dd></div>
           </dl>
 
-          <h2>Result</h2>
+          <h2>Hardest parts</h2>
+        <ul>
+          <li>The scheduler drops a job that starts more than a second late, so a busy moment could skip the daily message. A one-hour grace period fixed that.</li>
+          <li>One person blocking the bot must not stop everyone else's message. Rates are fetched once, each send is handled on its own, and a failed one is logged and passed over.</li>
+        </ul>
+
+        <h2>Result</h2>
           <p>Live on Fly.io, with rates for 17 base currencies and a daily broadcast to subscribers.</p>
       </div>
+    
+      <nav class="detail-next" aria-label="More projects">
+        <a href="/projects/baseline/" rel="prev"><span>Previous</span>Baseline</a>
+        <a href="/projects/bc-fun-bet-automation/" rel="next"><span>Next</span>bc.fun Sports Bet Automation</a>
+      </nav>
     </section>
+    </main>
 
-    <!-- =============================================
-      FOOTER
-      Edit: name, year, tagline.
-    ============================================= -->
     <footer>
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
+      <a href="/privacy/">Privacy</a>
     </footer>
-
-    <!-- Script at end of <body> so all HTML elements
-         exist before JS tries to query them. -->
-    <script src="/js/main.js"></script>
-
   </body>
 </html>

@@ -5,110 +5,108 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Baseline · Oluwafisayomi Balogun</title>
     <meta name="description" content="A personal finance tool for smarter investing in the Nigerian stock market: a price-trend scanner and a private portfolio tracker." />
+    <link rel="canonical" href="https://fisayo.dev/projects/baseline/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Oluwafisayomi Balogun" />
     <meta property="og:title" content="Baseline · Oluwafisayomi Balogun" />
     <meta property="og:description" content="A personal finance tool for smarter investing in the Nigerian stock market: a price-trend scanner and a private portfolio tracker." />
-    <meta property="og:url" content="https://fisayo.dev/projects/baseline" />
-    <meta property="og:image" content="https://fisayo.dev/og-image.png" />
+    <meta property="og:url" content="https://fisayo.dev/projects/baseline/" />
+    <meta property="og:image" content="https://fisayo.dev/og/baseline.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Baseline · Oluwafisayomi Balogun" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://fisayo.dev/og-image.png" />
-    <meta name="twitter:title" content="Baseline · Oluwafisayomi Balogun" />
-    <meta name="twitter:description" content="A personal finance tool for smarter investing in the Nigerian stock market: a price-trend scanner and a private portfolio tracker." />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <!-- =============================================
-      FONT
-      DM Mono → the one typeface used across the whole site.
-      Self-hosted (fonts/, @font-face in styles.css) rather than
-      loaded from Google Fonts: that stylesheet blocked first paint
-      on two extra connections, which on mobile data meant seconds
-      of the previous page staying on screen after a tap.
-      Preloading the regular weight lets it arrive with the CSS.
-    ============================================= -->
-    <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- All styles live in css/styles.css -->
+    <!-- DM Mono is self-hosted (fonts/, @font-face in styles.css), so no
+         other site can delay first paint. Preloading the regular weight
+         lets it arrive with the CSS. -->
+    <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/styles.css" />
 
-    <!-- Set the theme before first paint, so there's no flash of the
-         wrong theme while js/main.js (loaded at end of body) runs. -->
+    <!-- Set the theme before first paint, so the wrong one never flashes.
+         Reading localStorage throws when a browser blocks site data. -->
     <script>
       (function () {
-        document.documentElement.classList.add('js');
-        var saved = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.add("js");
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
+    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- =============================================
-      NAVIGATION
-      Same markup as index.html, with root-relative anchors (/#about).
-    ============================================= -->
-    <nav id="nav">
+    <!-- NAVIGATION: the same on every page. Links on desktop, hamburger on mobile. -->
+    <nav id="nav" aria-label="Main">
       <a class="nav-logo" href="/">~/fisayo</a>
-
-      <!-- Desktop nav links (hidden on mobile via CSS) -->
       <div class="nav-links">
         <a href="/projects/" aria-current="page">/Projects</a>
         <a href="/#about">/About</a>
         <a href="/#contact">/Contact</a>
         <button class="theme-toggle" aria-label="Toggle theme" type="button">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="theme-toggle-label">Theme</span>
         </button>
       </div>
-
-      <!-- Hamburger button (only visible on mobile via CSS) -->
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span>
         <span></span>
         <span></span>
       </button>
     </nav>
-
-      <!-- Mobile menu panel — toggled by hamburger button via JS -->
     <div class="mobile-menu" id="mobileMenu">
       <a href="/projects/" aria-current="page">/Projects</a>
       <a href="/#about">/About</a>
       <a href="/#contact">/Contact</a>
       <button class="theme-toggle" aria-label="Toggle theme" type="button">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <span class="theme-toggle-label">Theme</span>
       </button>
     </div>
 
-    <!-- =============================================
-      PROJECT DETAIL
-      Generated from the same template as the other project pages.
-    ============================================= -->
+    <main id="main">
     <section class="detail">
-      <a href="/projects/" class="page-back reveal">← Projects</a>
-      <h1 class="page-heading reveal">Baseline <span class="project-tag">In progress</span></h1>
-      <p class="page-sub reveal">A personal finance tool for smarter investing in the Nigerian stock market: a price-trend scanner and a private portfolio tracker.</p>
+      <a href="/projects/" class="page-back">← Projects</a>
+      <h1 class="page-heading">Baseline <span class="project-tag">In progress</span></h1>
+      <p class="page-sub">A personal finance tool for smarter investing in the Nigerian stock market: a price-trend scanner and a private portfolio tracker.</p>
 
-      <div class="detail-actions reveal">
+      <div class="detail-actions">
         <a href="https://baseline-topaz-zeta.vercel.app/" class="btn btn-ghost" target="_blank" rel="noopener">Open Baseline</a>
         <a href="https://baseline-topaz-zeta.vercel.app/portfolio/?demo" class="btn btn-ghost" target="_blank" rel="noopener" data-tip="The demo needs no account." aria-label="Try the demo. The demo needs no account.">Try the demo</a>
       </div>
 
-      <dl class="detail-facts reveal">
+      <dl class="detail-facts">
           <div><dt>Role</dt><dd>Solo project</dd></div>
           <div><dt>Stack</dt><dd>Python, JavaScript, Supabase (Postgres, Auth, row-level security), GitHub Actions, Vercel</dd></div>
       </dl>
 
-      <div class="detail-body reveal">
+      <figure class="shot">
+          <img class="on-light" src="/images/baseline-light-800.webp" srcset="/images/baseline-light-800.webp 800w, /images/baseline-light-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 120px), 1240px" width="1600" height="1000" alt="Baseline portfolio tracker showing market value, three holdings that need attention and a table of holdings" />
+          <img class="on-dark" src="/images/baseline-dark-800.webp" srcset="/images/baseline-dark-800.webp 800w, /images/baseline-dark-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 120px), 1240px" width="1600" height="1000" alt="Baseline portfolio tracker showing market value, three holdings that need attention and a table of holdings" />
+        <figcaption>The demo portfolio. The trades are made up and priced at the latest NGX close.</figcaption>
+      </figure>
+
+
+      <div class="detail-body">
           <h2>Problem</h2>
           <p>My investing in the Nigerian stock market ran on a spreadsheet and manual price checks, and applying my own investing rules to each holding by hand was slow.</p>
 
           <h2>Solution</h2>
+        <ol class="flow" aria-label="How the data moves">
+          <li><b>NGX closes</b><span>147 stocks and ETFs</span></li>
+          <li><b>Python job</b><span>every weekday on GitHub Actions</span></li>
+          <li><b>Signals</b><span>moves, streaks, 5-day averages</span></li>
+          <li><b>Scanner</b><span>static site on Vercel</span></li>
+          <li><b>Tracker</b><span>your holdings against your rules</span></li>
+        </ol>
           <dl class="detail-facts detail-stages">
             <div><dt>Data</dt><dd>Daily closing prices for 147 NGX-listed stocks and ETFs</dd></div>
             <div><dt>Pipeline</dt><dd>A Python job on GitHub Actions each day works out daily moves, streaks and 5-day moving-average signals</dd></div>
@@ -121,19 +119,17 @@
           <h2>Result</h2>
           <p>Live and still in progress: 147 instruments scanned every weekday, plus a private tracker with a demo mode that needs no account.</p>
       </div>
+    
+      <nav class="detail-next" aria-label="More projects">
+        <a href="/projects/baseball-analytics-pipeline/" rel="prev"><span>Previous</span>Baseball Analytics Automation Pipeline</a>
+        <a href="/projects/exchange-rate-telegram-bot/" rel="next"><span>Next</span>Exchange Rate Telegram Bot</a>
+      </nav>
     </section>
+    </main>
 
-    <!-- =============================================
-      FOOTER
-      Edit: name, year, tagline.
-    ============================================= -->
     <footer>
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
+      <a href="/privacy/">Privacy</a>
     </footer>
-
-    <!-- Script at end of <body> so all HTML elements
-         exist before JS tries to query them. -->
-    <script src="/js/main.js"></script>
-
   </body>
 </html>
