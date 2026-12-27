@@ -1267,56 +1267,6 @@ section {
   content: "→";
 }
 
-/* The steps of a pipeline, left to right on one line. The squares sit
-   on the line and alternate like a chessboard. */
-.flow {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  margin: 28px 0 40px;
-  list-style: none;
-}
-.detail-body .flow li {
-  position: relative;
-  margin: 0;
-  padding: 26px 20px 0 0;
-  font-size: 13px;
-  line-height: 1.6;
-}
-.flow li::before {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--muted);
-}
-.flow li:last-child::before {
-  display: none;
-}
-.flow li::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 11px;
-  height: 11px;
-  background: var(--text);
-  border: 1px solid var(--text);
-}
-.flow li:nth-child(even)::after {
-  background: var(--bg);
-}
-.flow b {
-  display: block;
-  font-size: 14px;
-  font-weight: 500;
-}
-.flow span {
-  color: var(--muted);
-}
-
 /* Previous and next project */
 .detail-next {
   display: grid;
@@ -1345,26 +1295,6 @@ section {
 }
 
 @media (max-width: 768px) {
-  .flow {
-    grid-auto-flow: row;
-  }
-  .detail-body .flow li {
-    padding: 0 0 20px 30px;
-  }
-  .detail-body .flow li:last-child {
-    padding-bottom: 0;
-  }
-  .flow li::before {
-    top: 6px;
-    bottom: -6px;
-    left: 5px;
-    right: auto;
-    width: 1px;
-    height: auto;
-  }
-  .flow li::after {
-    top: 6px;
-  }
   .detail-facts > div {
     grid-template-columns: 1fr;
     gap: 4px;

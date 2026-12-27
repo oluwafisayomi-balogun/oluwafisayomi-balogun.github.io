@@ -93,12 +93,6 @@
           <p>bc.fun has no documented API, so placing a bet means clicking through its website.</p>
 
           <h2>Solution</h2>
-        <ol class="flow" aria-label="How a bet is placed">
-          <li><b>DevTools</b><span>one small bet, watched in the Network tab</span></li>
-          <li><b>Request</b><span>event, market, specifier and outcome</span></li>
-          <li><b>place_bet()</b><span>one call for single, combo and system bets</span></li>
-          <li><b>bc.fun</b><span>the same API its own site uses</span></li>
-        </ol>
           <dl class="detail-facts detail-stages">
             <div><dt>Discovery</dt><dd>Placed a minimum-stake bet and watched the requests in the Chrome DevTools Network tab</dd></div>
             <div><dt>Request</dt><dd>Rebuilt the bet request the way the site does: event, market, specifier and outcome joined with colons, and chained for combos</dd></div>

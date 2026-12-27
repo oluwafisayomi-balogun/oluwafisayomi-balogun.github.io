@@ -93,14 +93,6 @@
           <p>A daily fantasy baseball player spent hours every day collecting MLB stats from several websites and scoring players by hand. The work repeated every day and had to be redone when lineups changed.</p>
 
           <h2>Solution</h2>
-        <ol class="flow" aria-label="How a run works">
-          <li><b>Google Sheet</b><span>the client picks a menu item</span></li>
-          <li><b>GitHub Actions</b><span>decides to scrape or re-score</span></li>
-          <li><b>Scrapers</b><span>several sources in parallel</span></li>
-          <li><b>Matching</b><span>fuzzy, by player name</span></li>
-          <li><b>Scoring</b><span>150-point model</span></li>
-          <li><b>Google Sheet</b><span>ranked results in several tabs</span></li>
-        </ol>
           <dl class="detail-facts detail-stages">
             <div><dt>Trigger</dt><dd>A menu in the client's Google Sheet. Apps Script starts the run</dd></div>
             <div><dt>Orchestration</dt><dd>GitHub Actions, with a controller that decides whether to scrape or only re-score, based on what is already in the Sheet and whether lineups are confirmed</dd></div>
