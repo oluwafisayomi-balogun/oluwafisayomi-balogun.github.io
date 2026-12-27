@@ -1,6 +1,6 @@
 /* ================================================================
    LAGOS FERRY MAP
-   File: js/ferry.js   (homepage and /projects/lagos-ferry-map/)
+   File: js/ferry.js   (/projects/lagos-ferry-map/)
 
    Draws the ferry network on a canvas and places every boat where
    the timetable says it should be at the chosen time.
@@ -17,7 +17,6 @@
        [data-ferry-now]      back to the current time
        [data-ferry-play]     run through the day
        [data-ferry-view]     optional: "core" or "all" buttons
-     [data-ferry-board]      optional: next boats from one jetty
 
    Cost: the water, routes and jetties are drawn once to a second
    canvas. After that a frame is one copy plus the boats. In live mode
@@ -37,7 +36,6 @@
   const nowBtn = $('[data-ferry-now]');
   const playBtn = $('[data-ferry-play]');
   const tip = $('[data-ferry-tip]');
-  const board = document.querySelector('[data-ferry-board]');
 
   const KX = Math.cos((6.5 * Math.PI) / 180); // longitude shrinks this much in Lagos
   const PLAY_MS = 24000;
@@ -67,7 +65,6 @@
     return {
       bit: 1 << ((d.getUTCDay() + 6) % 7), // Monday = 1
       holiday: data.holidays.includes(d.toISOString().slice(0, 10).replace(/-/g, '')),
-      name: n === 1 ? 'tomorrow' : 'on ' + d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' }),
     };
   }
   function clock(min) {
@@ -248,7 +245,6 @@
         ? 'No boats out. The next leaves at ' + clock(Math.min(...later))
         : 'No boats out. The first tomorrow leaves at ' + clock(Math.min(...starts(dayFromNow(1))));
     }
-    if (board && mode !== 'play') fillBoard();
   }
 
   /* ---------- modes ---------- */
@@ -311,80 +307,11 @@
     draw();
   }
 
-  /* ---------- next boats from one jetty ---------- */
-
-  // The next boat to each place from a jetty, at or after a time.
-  function departures(stop, d, from) {
-    const rows = new Map();
-    stopTrips[stop].forEach((trip) => {
-      if (!runs(trip, d)) return;
-      const [, , , start, end, every, calls] = trip;
-      const last = calls[calls.length - 1];
-      const here = calls.find((c) => c[0] === stop);
-      if (here === last) return; // the trip ends here
-      const k = Math.max(0, Math.ceil((from - here[1] - start) / every));
-      const dep = start + k * every;
-      if (dep >= end) return;
-      const row = { at: dep + here[1], to: data.stops[last[0]][0], takes: last[1] - here[1], every };
-      const old = rows.get(row.to);
-      if (!old || row.at < old.at) rows.set(row.to, row);
-    });
-    return [...rows.values()].sort((a, b) => a.at - b.at);
-  }
-
-  // Shown when a jetty has nothing left today.
-  function laterDay(stop) {
-    for (let n = 1; n <= 7; n++) {
-      const d = dayFromNow(n);
-      const [first] = departures(stop, d, 0);
-      if (first) return 'No more boats from here today. The next leaves ' + d.name + ' at about ' + clock(first.at) + ', to ' + first.to + '.';
-    }
-    return 'No boats from here in the next week.';
-  }
-
-  function fillBoard() {
-    const stop = Number($('select', board).value);
-    const next = departures(stop, lagos().day, shown).slice(0, 8);
-    const body = $('tbody', board);
-    body.textContent = '';
-    next.forEach((r) => {
-      const tr = document.createElement('tr');
-      [clock(r.at), r.to, Math.round(r.takes) + ' min', 'every ' + Math.round(r.every) + ' min'].forEach((text, i) => {
-        const cell = document.createElement(i === 1 ? 'th' : 'td');
-        if (i === 1) cell.scope = 'row';
-        cell.textContent = text;
-        tr.appendChild(cell);
-      });
-      body.appendChild(tr);
-    });
-    $('table', board).hidden = !next.length;
-    const empty = $('[data-ferry-empty]', board);
-    empty.hidden = next.length > 0;
-    if (!next.length) empty.textContent = laterDay(stop);
-  }
-
-  function setUpBoard() {
-    const select = $('select', board);
-    const leaves = (i) => [...stopTrips[i]].filter((t) => t[6][t[6].length - 1][0] !== i).length;
-    const { minutes, day } = lagos();
-    const order = data.stops
-      .map((s, i) => ({ i, name: s[0], all: leaves(i) }))
-      .filter((s) => s.all)
-      .sort((a, b) => a.name.localeCompare(b.name));
-    order.forEach((s) => select.add(new Option(s.name, s.i)));
-    // Open on the jetty with the most places still to go today.
-    const score = (s) => departures(s.i, day, minutes).length * 1000 + s.all;
-    select.value = order.reduce((a, b) => (score(b) > score(a) ? b : a)).i;
-    select.addEventListener('change', fillBoard);
-    board.hidden = false;
-  }
-
   /* ---------- start ---------- */
 
   function start(json) {
     data = json;
     prepare();
-    if (board) setUpBoard();
     fig.classList.add('is-ready');
     slider.disabled = nowBtn.disabled = playBtn.disabled = false;
 
@@ -408,14 +335,7 @@
 
     canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') point(nearest(e)); });
     canvas.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') point(-1); });
-    canvas.addEventListener('click', (e) => {
-      const i = nearest(e);
-      point(i);
-      if (board && i >= 0 && $('option[value="' + i + '"]', board)) {
-        $('select', board).value = i;
-        fillBoard();
-      }
-    });
+    canvas.addEventListener('click', (e) => point(nearest(e)));
 
     let lastWidth = 0;
     // Next frame, because layout() sets the canvas height and Safari
