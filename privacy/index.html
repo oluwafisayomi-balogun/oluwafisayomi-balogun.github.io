@@ -36,7 +36,6 @@
         document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
-    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
@@ -96,5 +95,8 @@
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
       <a href="/privacy/">Privacy</a>
     </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
   </body>
 </html>

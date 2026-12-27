@@ -62,11 +62,30 @@
         document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
-    <script src="/js/main.js" defer></script>
-    <script src="/js/ferry.js" defer></script>
   </head>
 
   <body>
+    <!-- =============================================
+      PRELOADER
+      Full-screen overlay shown on every load/refresh. Faded out
+      and removed by js/main.js once the page has finished loading.
+    ============================================= -->
+    <div class="preloader" id="preloader">
+      <div class="preloader-terminal">
+        <div class="preloader-prompt">
+          <span class="preloader-prompt-symbol">$</span
+          ><span class="preloader-command">whoami</span>
+        </div>
+        <div class="preloader-output preloader-output-name">fisayo</div>
+        <div class="preloader-prompt preloader-prompt-2">
+          <span class="preloader-prompt-symbol">$</span
+          ><span class="preloader-command preloader-command-2">echo $ROLE</span>
+        </div>
+        <div class="preloader-output preloader-output-title">
+          backend developer / data engineer
+        </div>
+      </div>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- NAVIGATION: the same on every page. Links on desktop, hamburger on mobile. -->
@@ -100,10 +119,15 @@
     </div>
 
     <main id="main">
-    <!-- HERO -->
+    <!-- =============================================
+      HERO SECTION
+      First thing visitors see. Full viewport height.
+    ============================================= -->
     <section class="hero">
-      <p class="hero-who"><span aria-hidden="true">$ whoami</span> Oluwafisayomi Balogun</p>
-      <h1>Backend &amp; data&nbsp;engineer.</h1>
+      <!-- Main headline -->
+      <h1>Backend &amp; data engineer.</h1>
+
+      <!-- Sub-paragraph. <strong> inside = emphasised words. -->
       <p class="hero-sub">
         I'm <strong>Fisayo</strong>, a self-taught <strong>Python backend developer and data engineer</strong>
         with <strong>3+ years</strong> of experience building production data
@@ -112,38 +136,45 @@
           >currently <time class="lagos-clock"></time> </span
         >WAT)</strong>, open to remote work.
       </p>
+
       <div class="hero-cta">
-        <a href="/projects/" class="btn btn-solid">See my projects</a>
+        <a href="/projects/" class="btn btn-ghost">See my projects</a>
         <a href="#contact" class="btn btn-ghost">Contact me</a>
       </div>
 
-      <!-- FERRY MAP: drawn by js/ferry.js from data/ferry.json. -->
-      <figure class="ferry" data-ferry>
-        <div class="ferry-head">
-          <p class="ferry-status">Lagos ferries at <span data-ferry-time>…</span>. <span data-ferry-count>Loading the timetable</span></p>
-        </div>
-        <div class="ferry-map">
-          <canvas role="img" aria-label="Map of the Lagos lagoon with ferry routes, jetties and the boats that are out at the chosen time"></canvas>
-          <div class="ferry-tip" data-ferry-tip aria-hidden="true" hidden></div>
-        </div>
-        <div class="ferry-controls">
-          <input type="range" min="0" max="1439" step="1" value="720" aria-label="Time of day" disabled />
-          <button type="button" class="chip" data-ferry-now aria-pressed="true" disabled>Now</button>
-          <button type="button" class="chip" data-ferry-play disabled>Play the day</button>
-        </div>
-        <figcaption>Boats placed by the timetable in the <a href="/projects/lagos-ferry-map/">Lagos ferry dataset</a>, a team project I work on as a data engineer. Water outline © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</figcaption>
-      </figure>
+      <!-- Scroll cue: bouncing chevron, hidden on mobile -->
+      <div class="scroll-cue" aria-hidden="true">
+        <svg width="26" height="15" viewBox="0 0 26 15" fill="none">
+          <path
+            d="M1 1L13 13L25 1"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
     </section>
 
-    <!-- PROJECTS: the top 4. The full list is projects/index.html.
-         These rows must match the first 4 there, in the same order.
-         _tools/check_site.py reports it if they drift. -->
+    <!-- =============================================
+      PROJECTS SECTION (homepage teaser)
+      Row-list of the top 4 most complex/useful projects.
+      The full list is projects/index.html. The two must match, in order
+      (_tools/check_site.py reports it if they drift).
+      Each row is an <a> tag: whole row is clickable.
+      TO ADD A PROJECT: duplicate a .project-row block, and also
+      add it to projects/index.html so it appears in the full catalog.
+    ============================================= -->
     <section id="projects">
       <h2 class="section-label reveal">~/projects</h2>
+
       <div class="project-list">
-        <a href="/projects/queue-guard/" class="project-row project-row--page project-row--media reveal">
+        <a
+          href="/projects/queue-guard/"
+          class="project-row project-row--page reveal"
+        >
           <div class="project-row-main">
-            <h3 class="project-row-title">Queue Guard</h3>
+            <div class="project-row-title">Queue Guard</div>
             <div class="project-row-desc">
               Flags sold-out products, moved events and dead links in
               scheduled Buffer posts before they publish.
@@ -152,12 +183,16 @@
               Node.js · Express · PostgreSQL · Vercel · Buffer API
             </div>
           </div>
-          <div class="row-shot"><img src="/images/queue-guard-dashboard-800.webp" srcset="/images/queue-guard-dashboard-800.webp 800w, /images/queue-guard-dashboard-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), 340px" width="1600" height="1000" alt="" loading="lazy" /></div>
         </a>
 
-        <a href="/projects/lagos-ferry-map/" class="project-row project-row--page project-row--media reveal">
+        <a
+          href="/projects/lagos-ferry-map/"
+          class="project-row project-row--page reveal"
+        >
           <div class="project-row-main">
-            <h3 class="project-row-title">Lagos Ferry Map</h3>
+            <div class="project-row-title">
+              Lagos Ferry Map
+            </div>
             <div class="project-row-desc">
               Backend and data pipeline work on Lagos' GTFS ferry
               dataset, now on Google Maps, OpenStreetMap, the Mobility
@@ -167,12 +202,16 @@
               Node.js · PostgreSQL · Python · GTFS
             </div>
           </div>
-          <div class="row-shot"><img src="/images/lagos-ferry-map-800.webp" srcset="/images/lagos-ferry-map-800.webp 800w, /images/lagos-ferry-map-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), 340px" width="1600" height="1000" alt="" loading="lazy" /></div>
         </a>
 
-        <a href="/projects/baseball-analytics-pipeline/" class="project-row project-row--page project-row--media reveal">
+        <a
+          href="/projects/baseball-analytics-pipeline/"
+          class="project-row project-row--page reveal"
+        >
           <div class="project-row-main">
-            <h3 class="project-row-title">Baseball Analytics Automation Pipeline</h3>
+            <div class="project-row-title">
+              Baseball Analytics Automation Pipeline
+            </div>
             <div class="project-row-desc">
               Turns a multi-hour daily baseball-analytics process into a
               one-click run of a few minutes.
@@ -181,12 +220,14 @@
               Python · Playwright · pandas · Google Sheets API · GitHub Actions
             </div>
           </div>
-          <div class="row-steps" aria-hidden="true"><span>Google Sheet</span><span>GitHub Actions</span><span>Scrapers</span><span>Name matching</span><span>Scoring</span><span>Google Sheet</span></div>
         </a>
 
-        <a href="/projects/baseline/" class="project-row project-row--page project-row--media reveal">
+        <a
+          href="/projects/baseline/"
+          class="project-row project-row--page reveal"
+        >
           <div class="project-row-main">
-            <h3 class="project-row-title">Baseline <span class="project-tag">In progress</span></h3>
+            <div class="project-row-title">Baseline <span class="project-tag">In progress</span></div>
             <div class="project-row-desc">
               Scans about 150 NGX stocks and ETFs and tracks my portfolio
               against my investing rules.
@@ -195,14 +236,20 @@
               Python · JavaScript · Supabase (Postgres, Auth, RLS)
             </div>
           </div>
-          <div class="row-shot"><img class="on-light" src="/images/baseline-light-800.webp" srcset="/images/baseline-light-800.webp 800w, /images/baseline-light-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), 340px" width="1600" height="1000" alt="" loading="lazy" />
-          <img class="on-dark" src="/images/baseline-dark-800.webp" srcset="/images/baseline-dark-800.webp 800w, /images/baseline-dark-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), 340px" width="1600" height="1000" alt="" loading="lazy" /></div>
         </a>
+
       </div>
+
       <a href="/projects/" class="projects-more">All projects →</a>
     </section>
 
-    <!-- ABOUT: bio, tools, GitHub graph. TO ADD A TOOL: duplicate a .tool-tag. -->
+    <!-- =============================================
+      ABOUT SECTION
+      Two-column grid: bio text (left) | tech stack (right).
+      Collapses to one column on mobile.
+
+      TO ADD A SKILL: duplicate a .stack-item block.
+    ============================================= -->
     <section id="about">
       <h2 class="section-label reveal">~/about</h2>
 
@@ -242,32 +289,152 @@
         </p>
       </div>
 
-      <!-- Tools. js/main.js counts the projects that use each one (from the
-           stack lines in /projects/) and turns those tags into links. -->
+      <!-- Tech stack subgroup: its own label, full-width wrapped tags.
+           Icon greys out until hovered, no dots or colour coding:
+           one accent for everything. -->
       <div class="stack-subsection reveal">
         <h2 class="section-label stack-subsection-label">~/stack</h2>
-        <p class="stack-note" hidden>A number is how many projects here use that tool. Select one to see them.</p>
         <div class="tool-list">
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/python-original.svg" alt="" loading="lazy" />Python</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon icon-dark" src="/icons/flask-original.svg" alt="" loading="lazy" />Flask</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/postgresql-original.svg" alt="" loading="lazy" />PostgreSQL</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/sqlite-original.svg" alt="" loading="lazy" />SQLite</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/docker-original.svg" alt="" loading="lazy" />Docker</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/googlecloud-original.svg" alt="" loading="lazy" />Cloud Run</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon icon-dark" src="/icons/amazonwebservices-original-wordmark.svg" alt="" loading="lazy" />AWS S3</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon icon-mono" src="/icons/render.svg" alt="" loading="lazy" />Render</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon icon-mono" src="/icons/flydotio.svg" alt="" loading="lazy" />Fly.io</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/qgis.svg" alt="" loading="lazy" />QGIS</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/claude.svg" alt="" loading="lazy" />Claude</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon icon-dark" src="/icons/openai.svg" alt="" loading="lazy" />ChatGPT</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/nodejs-original.svg" alt="" loading="lazy" />Node.js</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/javascript-original.svg" alt="" loading="lazy" />JavaScript</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/typescript-original.svg" alt="" loading="lazy" />TypeScript</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon icon-dark" src="/icons/express-original.svg" alt="" loading="lazy" />Express</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon icon-dark" src="/icons/pandas-original.svg" alt="" loading="lazy" />Pandas</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/playwright-original.svg" alt="" loading="lazy" />Playwright</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/githubactions-original.svg" alt="" loading="lazy" />GitHub Actions</span>
-          <span class="tool-tag"><img width="16" height="16" class="tool-icon" src="/icons/googlesheets.svg" alt="" loading="lazy" />Google Sheets API</span>
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/python-original.svg"
+              alt=""
+            />Python</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon icon-dark"
+              src="/icons/flask-original.svg"
+              alt=""
+            />Flask</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/postgresql-original.svg"
+              alt=""
+            />PostgreSQL</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/sqlite-original.svg"
+              alt=""
+            />SQLite</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/docker-original.svg"
+              alt=""
+            />Docker</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/googlecloud-original.svg"
+              alt=""
+            />Cloud Run</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon icon-dark"
+              src="/icons/amazonwebservices-original-wordmark.svg"
+              alt=""
+            />AWS S3</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon icon-mono"
+              src="/icons/render.svg"
+              alt=""
+            />Render</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon icon-mono"
+              src="/icons/flydotio.svg"
+              alt=""
+            />Fly.io</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/qgis.svg"
+              alt=""
+            />QGIS</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/claude.svg"
+              alt=""
+            />Claude</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon icon-dark"
+              src="/icons/openai.svg"
+              alt=""
+            />ChatGPT</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/nodejs-original.svg"
+              alt=""
+            />Node.js</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/javascript-original.svg"
+              alt=""
+            />JavaScript</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/typescript-original.svg"
+              alt=""
+            />TypeScript</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon icon-dark"
+              src="/icons/express-original.svg"
+              alt=""
+            />Express</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon icon-dark"
+              src="/icons/pandas-original.svg"
+              alt=""
+            />Pandas</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/playwright-original.svg"
+              alt=""
+            />Playwright</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/githubactions-original.svg"
+              alt=""
+            />GitHub Actions</span
+          >
+          <span class="tool-tag"
+            ><img
+              width="16" height="16" class="tool-icon"
+              src="/icons/googlesheets.svg"
+              alt=""
+            />Google Sheets API</span
+          >
         </div>
       </div>
 
@@ -302,20 +469,42 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- =============================================
+      CONTACT SECTION
+      Edit: heading, description, and link hrefs/labels.
+    ============================================= -->
     <section id="contact">
       <div class="reveal">
         <h2 class="contact-heading">Reach out to me</h2>
         <p class="contact-desc">
           If you're building something that you think I'll be interested in, do
-          reach out. My address is <a href="mailto:hello@fisayo.dev" class="contact-email">hello@fisayo.dev</a>.
+          reach out at <a href="mailto:hello@fisayo.dev" class="contact-email">hello@fisayo.dev</a>.
         </p>
         <div class="contact-links">
-          <a href="mailto:hello@fisayo.dev" class="btn btn-solid">Email me</a>
-          <button type="button" class="contact-link" data-copy="hello@fisayo.dev" hidden>Copy address</button>
-          <a href="https://github.com/oluwafisayomi-balogun" class="contact-link" target="_blank" rel="noopener">↗ GitHub</a>
-          <a href="https://www.linkedin.com/in/oluwafisayomi-balogun/" class="contact-link" target="_blank" rel="noopener">↗ LinkedIn</a>
-          <a href="https://www.upwork.com/freelancers/oluwafisayomib" class="contact-link" target="_blank" rel="noopener">↗ Upwork</a>
+          <a href="mailto:hello@fisayo.dev" class="contact-link"
+            >✉ Email</a
+          >
+          <a
+            href="https://github.com/oluwafisayomi-balogun"
+            target="_blank"
+            rel="noopener"
+            class="contact-link"
+            >↗ GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/oluwafisayomi-balogun/"
+            target="_blank"
+            rel="noopener"
+            class="contact-link"
+            >↗ LinkedIn</a
+          >
+          <a
+            href="https://www.upwork.com/freelancers/oluwafisayomib"
+            target="_blank"
+            rel="noopener"
+            class="contact-link"
+            >↗ Upwork</a
+          >
         </div>
       </div>
     </section>
@@ -325,5 +514,8 @@
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
       <a href="/privacy/">Privacy</a>
     </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
   </body>
 </html>

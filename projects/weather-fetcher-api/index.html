@@ -36,7 +36,6 @@
         document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
-    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
@@ -74,23 +73,23 @@
 
     <main id="main">
     <section class="detail">
-      <a href="/projects/" class="page-back">← Projects</a>
-      <h1 class="page-heading">Weather Fetcher API</h1>
-      <p class="page-sub">A Flask app that turns a city name into current weather.</p>
+      <a href="/projects/" class="page-back reveal">← Projects</a>
+      <h1 class="page-heading reveal">Weather Fetcher API</h1>
+      <p class="page-sub reveal">A Flask app that turns a city name into current weather.</p>
 
-      <div class="detail-actions">
+      <div class="detail-actions reveal">
         <a href="https://weather-fetcher-4yrl.onrender.com/" class="btn btn-ghost" target="_blank" rel="noopener">Try it live</a>
         <a href="https://github.com/oluwafisayomi-balogun/weather-fetcher" class="btn btn-ghost" target="_blank" rel="noopener">View on GitHub</a>
       </div>
 
-      <dl class="detail-facts">
+      <dl class="detail-facts reveal">
           <div><dt>Role</dt><dd>Solo project</dd></div>
           <div><dt>Stack</dt><dd>Python, Flask, REST APIs, Render</dd></div>
       </dl>
 
 
 
-      <div class="detail-body">
+      <div class="detail-body reveal">
           <h2>Solution</h2>
         <ol class="flow" aria-label="How a lookup works">
           <li><b>City name</b><span>typed into a form</span></li>
@@ -122,5 +121,8 @@
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
       <a href="/privacy/">Privacy</a>
     </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
   </body>
 </html>

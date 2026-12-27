@@ -36,7 +36,6 @@
         document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
-    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
@@ -74,22 +73,22 @@
 
     <main id="main">
     <section class="detail">
-      <a href="/projects/" class="page-back">← Projects</a>
-      <h1 class="page-heading">Baseball Analytics Automation Pipeline</h1>
-      <p class="page-sub">A pipeline that turns a multi-hour daily baseball-analytics routine into a one-click run from a spreadsheet.</p>
+      <a href="/projects/" class="page-back reveal">← Projects</a>
+      <h1 class="page-heading reveal">Baseball Analytics Automation Pipeline</h1>
+      <p class="page-sub reveal">A pipeline that turns a multi-hour daily baseball-analytics routine into a one-click run from a spreadsheet.</p>
 
-      <div class="detail-actions">
+      <div class="detail-actions reveal">
         <a href="mailto:hello@fisayo.dev?subject=Demo%20request%3A%20Baseball%20analytics%20pipeline" class="btn btn-ghost" data-tip="Opens your email app with a message already written. Nothing is sent until you press send." aria-label="Request a demo. Opens your email app with a message already written. Nothing is sent until you press send.">Request a demo</a>
       </div>
 
-      <dl class="detail-facts">
+      <dl class="detail-facts reveal">
           <div><dt>Role</dt><dd>Built end to end</dd></div>
           <div><dt>Stack</dt><dd>Python, Playwright, pandas, Google Sheets API, Apps Script, GitHub Actions</dd></div>
       </dl>
 
 
 
-      <div class="detail-body">
+      <div class="detail-body reveal">
           <h2>Problem</h2>
           <p>A daily fantasy baseball player spent hours every day collecting MLB stats from several websites and scoring players by hand. The work repeated every day and had to be redone when lineups changed.</p>
 
@@ -126,5 +125,8 @@
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
       <a href="/privacy/">Privacy</a>
     </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
   </body>
 </html>

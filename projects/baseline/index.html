@@ -36,7 +36,6 @@
         document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
-    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
@@ -74,28 +73,23 @@
 
     <main id="main">
     <section class="detail">
-      <a href="/projects/" class="page-back">← Projects</a>
-      <h1 class="page-heading">Baseline <span class="project-tag">In progress</span></h1>
-      <p class="page-sub">A personal finance tool for smarter investing in the Nigerian stock market: a price-trend scanner and a private portfolio tracker.</p>
+      <a href="/projects/" class="page-back reveal">← Projects</a>
+      <h1 class="page-heading reveal">Baseline <span class="project-tag">In progress</span></h1>
+      <p class="page-sub reveal">A personal finance tool for smarter investing in the Nigerian stock market: a price-trend scanner and a private portfolio tracker.</p>
 
-      <div class="detail-actions">
+      <div class="detail-actions reveal">
         <a href="https://baseline-topaz-zeta.vercel.app/" class="btn btn-ghost" target="_blank" rel="noopener">Open Baseline</a>
         <a href="https://baseline-topaz-zeta.vercel.app/portfolio/?demo" class="btn btn-ghost" target="_blank" rel="noopener" data-tip="The demo needs no account." aria-label="Try the demo. The demo needs no account.">Try the demo</a>
       </div>
 
-      <dl class="detail-facts">
+      <dl class="detail-facts reveal">
           <div><dt>Role</dt><dd>Solo project</dd></div>
           <div><dt>Stack</dt><dd>Python, JavaScript, Supabase (Postgres, Auth, row-level security), GitHub Actions, Vercel</dd></div>
       </dl>
 
-      <figure class="shot">
-          <img class="on-light" src="/images/baseline-light-800.webp" srcset="/images/baseline-light-800.webp 800w, /images/baseline-light-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 120px), 1240px" width="1600" height="1000" alt="Baseline portfolio tracker showing market value, three holdings that need attention and a table of holdings" />
-          <img class="on-dark" src="/images/baseline-dark-800.webp" srcset="/images/baseline-dark-800.webp 800w, /images/baseline-dark-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 120px), 1240px" width="1600" height="1000" alt="Baseline portfolio tracker showing market value, three holdings that need attention and a table of holdings" />
-        <figcaption>The demo portfolio. The trades are made up and priced at the latest NGX close.</figcaption>
-      </figure>
 
 
-      <div class="detail-body">
+      <div class="detail-body reveal">
           <h2>Problem</h2>
           <p>My investing in the Nigerian stock market ran on a spreadsheet and manual price checks, and applying my own investing rules to each holding by hand was slow.</p>
 
@@ -131,5 +125,8 @@
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
       <a href="/privacy/">Privacy</a>
     </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
   </body>
 </html>

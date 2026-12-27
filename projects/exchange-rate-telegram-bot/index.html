@@ -36,8 +36,6 @@
         document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
-    <script src="/js/main.js" defer></script>
-    <script src="/js/rates.js" defer></script>
   </head>
 
   <body>
@@ -75,16 +73,16 @@
 
     <main id="main">
     <section class="detail">
-      <a href="/projects/" class="page-back">← Projects</a>
-      <h1 class="page-heading">Exchange Rate Telegram Bot</h1>
-      <p class="page-sub">A Telegram bot that gives current exchange rates, Nigerian naira included, and sends a daily rate message to subscribers.</p>
+      <a href="/projects/" class="page-back reveal">← Projects</a>
+      <h1 class="page-heading reveal">Exchange Rate Telegram Bot</h1>
+      <p class="page-sub reveal">A Telegram bot that gives current exchange rates, Nigerian naira included, and sends a daily rate message to subscribers.</p>
 
-      <div class="detail-actions">
+      <div class="detail-actions reveal">
         <a href="https://t.me/RateFetchBot" class="btn btn-ghost" target="_blank" rel="noopener">Open the bot</a>
         <a href="https://github.com/oluwafisayomi-balogun/ExchangeRateTelegramBot" class="btn btn-ghost" target="_blank" rel="noopener">View on GitHub</a>
       </div>
 
-      <dl class="detail-facts">
+      <dl class="detail-facts reveal">
           <div><dt>Role</dt><dd>Solo project</dd></div>
           <div><dt>Stack</dt><dd>Python, aiogram, asyncpg, PostgreSQL (Neon), APScheduler, Docker, Fly.io</dd></div>
       </dl>
@@ -106,7 +104,7 @@
       </section>
 
 
-      <div class="detail-body">
+      <div class="detail-body reveal">
           <h2>Problem</h2>
           <p>Checking a naira rate means leaving the app you are in for a website, and the ECB rates, a common free source, have no naira at all.</p>
 
@@ -146,5 +144,9 @@
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
       <a href="/privacy/">Privacy</a>
     </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
+    <script src="/js/rates.js"></script>
   </body>
 </html>

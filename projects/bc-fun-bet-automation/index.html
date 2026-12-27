@@ -36,7 +36,6 @@
         document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
-    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
@@ -74,22 +73,22 @@
 
     <main id="main">
     <section class="detail">
-      <a href="/projects/" class="page-back">← Projects</a>
-      <h1 class="page-heading">bc.fun Sports Bet Automation</h1>
-      <p class="page-sub">A Python script that places single and combo bets on bc.fun through the site's own web API instead of its interface, built for an interview task.</p>
+      <a href="/projects/" class="page-back reveal">← Projects</a>
+      <h1 class="page-heading reveal">bc.fun Sports Bet Automation</h1>
+      <p class="page-sub reveal">A Python script that places single and combo bets on bc.fun through the site's own web API instead of its interface, built for an interview task.</p>
 
-      <div class="detail-actions">
+      <div class="detail-actions reveal">
         <a href="https://github.com/oluwafisayomi-balogun/bet-placer-bc-fun" class="btn btn-ghost" target="_blank" rel="noopener">View on GitHub</a>
       </div>
 
-      <dl class="detail-facts">
+      <dl class="detail-facts reveal">
           <div><dt>Role</dt><dd>Solo project</dd></div>
           <div><dt>Stack</dt><dd>Python, REST APIs, Chrome DevTools</dd></div>
       </dl>
 
 
 
-      <div class="detail-body">
+      <div class="detail-body reveal">
           <h2>Problem</h2>
           <p>bc.fun has no documented API, so placing a bet means clicking through its website.</p>
 
@@ -129,5 +128,8 @@
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
       <a href="/privacy/">Privacy</a>
     </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
   </body>
 </html>

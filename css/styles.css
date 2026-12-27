@@ -4,21 +4,21 @@
 
    TABLE OF CONTENTS
    -----------------
-   1.  Colour palette and layout variables (edit here)
-   2.  Reset and base
+   1.  CSS Variables  (colour palette: edit here)
+   2.  Reset & Base
    3.  Background texture
    4.  Navigation (desktop)
-   5.  Navigation (mobile)
-   6.  Hero
-   6b. Ferry map and next boats
+   5.  Navigation (mobile: hamburger menu)
+   6.  Hero section
    7.  Section shared styles
-   8.  About
-   9.  Projects
+   8.  About section
+   9.  Projects section
    9b. Project detail pages
-   10. Contact
+   9c. Ferry map, next boats and live rates (detail pages)
+   10. Contact section
    11. Footer
-   12. Scroll reveal
-   13. Mobile (max-width: 768px)
+   12. Scroll reveal animation
+   13. Responsive / mobile  (max-width: 768px)
 ================================================================ */
 
 /* DM Mono, self-hosted from fonts/ (latin subset, as served by
@@ -63,6 +63,7 @@
 
   /* Highlight: burnt orange, ONLY for hovers and underlines */
   --highlight: #bf4e0a;
+  --highlight-glow: rgba(191, 78, 10, 0.08);
 
   /* Light Base: warm paper */
   --bg: #faf9f6; /* Page background                                 */
@@ -81,11 +82,6 @@
   --map-route: #b3b5b4;
   --map-jetty: #66646b;
 
-  /* The page is 1240px wide at most, with at least --edge on each side.
-     Text always runs the full width of it. */
-  --edge: 60px;
-  --gutter: max(var(--edge), calc((100vw - 1240px) / 2));
-
   color-scheme: light;
 }
 
@@ -96,6 +92,7 @@
   --accent-strong: #ffffff;
 
   --highlight: #e8743b;
+  --highlight-glow: rgba(232, 116, 59, 0.12);
 
   --bg: #0a0a0a;
   --text: #f2f1ed;
@@ -174,6 +171,141 @@
 }
 
 /* ================================================================
+   1b. PRELOADER
+   Full-screen overlay shown on every load/refresh, before the page
+   itself is revealed. Faded and removed by js/main.js once the page
+   has finished loading (with a minimum display time so it doesn't
+   just flash on fast connections).
+================================================================ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+/* Without JS nothing would ever remove the preloader, so skip it
+   (the inline <head> script adds .js to <html>). */
+html:not(.js) .preloader {
+  display: none;
+}
+
+/* No box, no border: just the monospace text sitting directly on
+   the page background. Two real command/output pairs (whoami →
+   fisayo, then a second command → the job title), since a single
+   "whoami" wouldn't realistically print a job title. */
+.preloader-terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.preloader-prompt {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+}
+
+.preloader-prompt.preloader-prompt-2 {
+  margin-top: 0.35rem;
+  opacity: 0;
+  animation: preloader-appear 0.01s linear 1.3s forwards;
+}
+
+.preloader-prompt-symbol {
+  color: var(--accent);
+  margin-right: 0.5em;
+}
+
+.preloader-command {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: preloader-type-1 0.5s steps(6, end) 0.2s forwards;
+}
+
+.preloader-command-2 {
+  animation: preloader-type-2 0.45s steps(10, end) 1.3s forwards;
+}
+
+.preloader-output {
+  opacity: 0;
+  transform: translateY(2px);
+}
+
+.preloader-output-name {
+  color: var(--text);
+  animation: preloader-fade-in 0.3s ease 0.8s forwards;
+}
+
+.preloader-output-title {
+  color: var(--text);
+  animation: preloader-fade-in 0.3s ease 1.85s forwards;
+}
+
+@keyframes preloader-type-1 {
+  to {
+    width: 7ch;
+  }
+}
+
+@keyframes preloader-type-2 {
+  to {
+    width: 11ch;
+  }
+}
+
+@keyframes preloader-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes preloader-appear {
+  to {
+    opacity: 1;
+  }
+}
+
+.preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-command {
+    animation: none;
+    width: 7ch;
+  }
+
+  .preloader-command-2 {
+    animation: none;
+    width: 11ch;
+  }
+
+  .preloader-output,
+  .preloader-prompt-2 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ================================================================
    2. RESET & BASE
    Removes default browser spacing. Sets global font and colours.
 ================================================================ */
@@ -187,22 +319,6 @@
 
 html {
   scroll-behavior: smooth; /* Smooth jump when clicking nav links */
-  -webkit-text-size-adjust: 100%;
-}
-
-main {
-  flex: 1; /* keeps the footer at the bottom of short pages */
-}
-
-h1,
-h2,
-h3,
-p,
-li,
-dd,
-figcaption,
-.project-row-desc {
-  text-wrap: pretty;
 }
 
 body {
@@ -215,6 +331,19 @@ body {
   font-size: 15px;
   line-height: 1.7;
   overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+
+main {
+  flex: 1; /* keeps the footer at the bottom of short pages */
+}
+
+.page-heading,
+.page-sub,
+.detail h2,
+.detail p,
+.detail li,
+.detail dd {
+  text-wrap: pretty;
 }
 
 /* ================================================================
@@ -257,7 +386,7 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px var(--gutter);
+  padding: 20px 60px;
   border-bottom: 1px solid transparent;
   transition:
     border-color 0.3s,
@@ -368,7 +497,7 @@ body::after {
   border: none;
   cursor: pointer;
   padding: 14px 11px;
-  margin: -14px -11px; /* 44px to tap, without moving the bars */
+  margin: -10px -7px; /* 44px to tap, without moving the bars */
   z-index: 600;
 }
 
@@ -482,25 +611,18 @@ body::after {
 
 /* ================================================================
    6. HERO SECTION
-   Name, headline, intro and the ferry map. Nothing here is animated in,
-   so the page can be read as soon as it arrives.
+   Full viewport height. Content vertically centred.
+   Elements fade up on load via CSS keyframe animations.
 ================================================================ */
 .hero {
   position: relative;
   z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh; /* excludes mobile browser bars; ignored where unsupported */
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 128px var(--gutter) 40px;
-}
-
-.hero-who {
-  margin-bottom: 20px;
-  font-size: 15px;
-}
-.hero-who span {
-  margin-right: 0.6em;
-  color: var(--muted);
+  padding: 0 60px;
 }
 
 /* Main headline */
@@ -511,6 +633,8 @@ body::after {
   line-height: 1;
   letter-spacing: -0.02em;
   margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.35s forwards;
 }
 
 /* Sub-paragraph */
@@ -518,7 +642,9 @@ body::after {
   font-size: 16px;
   color: var(--text);
   line-height: 1.9;
-  margin-bottom: 36px;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
 }
 
 /* <strong> inside hero-sub = emphasised words (medium, the heaviest
@@ -552,10 +678,11 @@ body::after {
   display: flex;
   gap: 16px;
   align-items: center;
-  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.65s forwards;
 }
 
-/* Shared button base: rounded pills, used for the main actions only */
+/* Shared button base: rounded pills */
 .btn {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -580,230 +707,54 @@ body::after {
   color: var(--bg);
 }
 
-.btn-solid {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
-}
-.btn-solid:hover {
-  background: var(--highlight);
-  border-color: var(--highlight);
-}
-:root[data-theme="dark"] .btn-solid:hover {
-  color: #0a0a0a;
-}
-
-/* ================================================================
-   6b. FERRY MAP AND NEXT BOATS
-   The canvas is drawn by js/ferry.js. Its colours are the --map-*
-   variables at the top of this file.
-================================================================ */
-
-/* Small choice button: map controls, project filter, currencies. */
-.chip {
-  min-height: 36px;
-  padding: 6px 12px;
-  font: inherit;
-  font-size: 13px;
-  color: var(--text);
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-  transition:
-    border-color 0.2s,
-    background 0.2s,
-    color 0.2s;
-}
-.chip:hover {
-  border-color: var(--highlight);
-}
-.chip[aria-pressed="true"] {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
-}
-.chip:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+/* Scroll cue: bouncing chevron, centered on the viewport's vertical midline.
+   Uses its own fade-in keyframes (not the shared fadeUp) because fadeUp only
+   sets translateY, which would wipe out the translateX(-50%) centering. */
+.scroll-cue {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--accent-strong);
+  opacity: 0;
+  animation: scrollCueFadeIn 0.8s 1s forwards;
 }
 
-.ferry {
-  margin-top: 48px;
-}
-html:not(.js) .ferry {
-  display: none;
-}
-.ferry-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-bottom: 14px;
-}
-.ferry-status {
-  font-variant-numeric: tabular-nums;
-}
-.ferry-status [data-ferry-count] {
-  color: var(--highlight);
-}
-.ferry-views {
-  display: flex;
-  gap: 8px;
-}
-.ferry-map {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--bg);
-}
-/* The ratios are the map views in js/ferry.js, so the space is already
-   the right height before the data arrives. */
-.ferry-map canvas {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2.276;
-}
-@media (max-width: 641px) {
-  .ferry-map canvas {
-    aspect-ratio: 1.099;
+@keyframes scrollCueFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
 }
-.ferry-tip {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: max-content;
-  max-width: 100%;
-  padding: 4px 8px;
-  font-size: 13px;
-  line-height: 1.4;
-  background: var(--text);
-  color: var(--bg);
-  border-radius: 4px;
-  pointer-events: none;
-}
-.ferry-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-}
-.ferry-controls input {
-  flex: 1;
-  min-width: 0;
-  height: 36px;
-  margin-right: 12px;
-  accent-color: var(--highlight);
-}
-.ferry-controls .chip {
-  white-space: nowrap;
-}
-.ferry figcaption,
-.shot figcaption {
-  margin-top: 12px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--muted);
-}
-.ferry figcaption a {
-  color: inherit;
-  text-underline-offset: 3px;
-}
-.ferry figcaption a:hover {
-  color: var(--highlight);
-}
-.ferry.is-failed .ferry-map,
-.ferry.is-failed .ferry-controls,
-.ferry.is-failed .ferry-views {
-  display: none;
+
+.scroll-cue svg {
+  animation: chevronBounce 1.6s ease-in-out infinite;
 }
 
-/* Next boats, and the live rates on the Telegram bot page */
-.detail .ferry {
-  margin: 0 0 56px;
+@keyframes chevronBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
 }
-.board,
-.rates {
-  padding: 0;
-  margin-bottom: 72px;
-}
-.board h2,
-.rates h2 {
-  font-size: 18px;
-  font-weight: 500;
-  margin-bottom: 12px;
-}
-.board label {
-  margin-right: 10px;
-  color: var(--muted);
-}
-.board select {
-  max-width: 100%;
-  min-height: 40px;
-  padding: 6px 10px;
-  font: inherit;
-  color: inherit;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-.board table {
-  width: 100%;
-  margin-top: 20px;
-  border-collapse: collapse;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.board th,
-.board td,
-.rates th,
-.rates td {
-  padding: 10px 16px 10px 0;
-  font-weight: 400;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--border);
-}
-.board td {
-  white-space: nowrap;
-}
-.board thead th {
-  font-size: 13px;
-  color: var(--muted);
-}
-.board [data-ferry-empty] {
-  margin-top: 20px;
-}
-.rates .chips {
-  margin: 16px 0 20px;
-}
-.rates-out {
-  min-height: 48px;
-}
-.rates table {
-  width: 100%;
-  margin-bottom: 14px;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-.rates caption {
-  padding-bottom: 10px;
-  text-align: left;
-}
-.rates td {
-  padding-right: 0;
-  text-align: right;
-}
-.rates .detail-note a {
-  color: inherit;
-  text-underline-offset: 3px;
+
+/* Shared entrance animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ================================================================
@@ -814,7 +765,7 @@ html:not(.js) .ferry {
 section {
   position: relative;
   z-index: 1;
-  padding: 100px var(--gutter);
+  padding: 100px 60px;
   width: 100%;
   max-width: 100%;
   /* Offsets the anchor jump so section tops aren't hidden under the fixed nav. */
@@ -844,9 +795,11 @@ section {
 
 /* ================================================================
    8. ABOUT SECTION
-   Bio text, with the tech stack as its own labelled subsection below.
+   Bio text (capped at 1200px, same as the project rows),
+   with the tech stack as its own labelled subsection below.
 ================================================================ */
 .about-text {
+  max-width: 1200px;
   font-size: 15px;
   line-height: 1.7;
   color: var(--text);
@@ -868,37 +821,32 @@ section {
   margin-bottom: 16px;
 }
 
-/* Tools. The ones used in a project here become links with a count
-   (js/main.js), and only those react to the pointer. */
+/* Flat, ungrouped tool tags: dotless, one shared accent colour.
+   Each tag is its own pill sized to its content, so it wraps freely
+   instead of fighting a fixed-width row like the old icon rows did. */
 .tool-list {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  max-width: 1200px;
 }
-.stack-note {
-  margin-bottom: 20px;
-  font-size: 13px;
-  color: var(--muted);
-}
+
 .tool-tag {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 7px 12px;
+  padding: 8px 14px;
   font-size: 13px;
   color: var(--text);
-  text-decoration: none;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  transition: border-color 0.2s;
+  border-radius: 999px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
 }
-a.tool-tag:hover {
+.tool-tag:hover {
   border-color: var(--highlight);
-}
-.tool-count {
-  color: var(--highlight);
-  font-variant-numeric: tabular-nums;
+  background: var(--highlight-glow);
 }
 
 /* Icon greys out until the tag is hovered */
@@ -912,7 +860,7 @@ a.tool-tag:hover {
     filter 0.25s ease,
     opacity 0.25s ease;
 }
-a.tool-tag:hover .tool-icon {
+.tool-tag:hover .tool-icon {
   filter: none;
   opacity: 1;
 }
@@ -922,7 +870,7 @@ a.tool-tag:hover .tool-icon {
 :root[data-theme="dark"] .tool-icon.icon-mono {
   filter: grayscale(1) invert(1);
 }
-:root[data-theme="dark"] a.tool-tag:hover .tool-icon.icon-mono {
+:root[data-theme="dark"] .tool-tag:hover .tool-icon.icon-mono {
   filter: invert(1);
 }
 
@@ -933,7 +881,7 @@ a.tool-tag:hover .tool-icon {
 :root[data-theme="dark"] .tool-icon.icon-dark {
   filter: grayscale(1) invert(1);
 }
-:root[data-theme="dark"] a.tool-tag:hover .tool-icon.icon-dark {
+:root[data-theme="dark"] .tool-tag:hover .tool-icon.icon-dark {
   filter: grayscale(1) invert(1);
   opacity: 1;
 }
@@ -943,13 +891,10 @@ a.tool-tag:hover .tool-icon {
    follows the one-accent rule instead of GitHub green. */
 .github-subsection {
   margin-top: 100px;
+  max-width: 1200px;
   --gh-gap: 3px;
 }
-html:not(.js) .github-subsection {
-  display: none;
-}
 .gh-scroll {
-  min-height: 118px; /* its height on a phone, so the page moves less when it loads */
   overflow-x: auto;
   padding-bottom: 4px;
 }
@@ -1002,7 +947,8 @@ html:not(.js) .github-subsection {
   color: var(--muted);
 }
 .gh-total {
-  padding: 4px 0;
+  margin: -4px 0;
+  padding: 4px 0; /* easier to tap, same spacing */
   color: var(--text);
   text-decoration: underline;
   text-decoration-color: var(--highlight);
@@ -1070,51 +1016,10 @@ html:not(.js) .github-subsection {
   color: var(--highlight);
 }
 
-/* Homepage rows: text on the left, a look at the project on the right. */
-.project-row--media {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 56px;
-  align-items: center;
-}
-.row-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--border);
-}
-.row-steps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--border);
-  font-size: 13px;
-}
-.row-steps span {
-  padding: 19px 14px;
-}
-.row-steps span:nth-child(4n + 1),
-.row-steps span:nth-child(4n) {
-  background: color-mix(in srgb, var(--text) 5%, transparent);
-}
-
-/* Screenshots with a light and a dark version. The hidden one is lazy
-   or display: none, so browsers skip it where they can. */
-.on-dark,
-:root[data-theme="dark"] .on-light {
-  display: none !important;
-}
-:root[data-theme="dark"] .on-dark {
-  display: block !important;
-}
-
-/* Project filter on /projects/ */
-.filter {
-  margin-bottom: 32px;
-}
-.filter-count {
-  margin-top: 14px;
-  font-size: 13px;
-  color: var(--muted);
+/* Single block: no side-by-side tools column. Same 1200px cap as the
+   about-section bio text, for consistency. */
+.project-row-main {
+  max-width: 1200px;
 }
 
 .project-row-title {
@@ -1138,16 +1043,29 @@ html:not(.js) .github-subsection {
   color: var(--highlight);
 }
 
+/* The demo row opens an email, so it gets a mail icon instead of ↗.
+   Drawn as a mask so it inherits the arrow's colour and hover state. */
+.project-row--mail .project-row-title::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-10 6L2 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-10 6L2 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 /* Small status pill next to a project title, e.g. "In progress". */
 .project-tag {
   font-size: 11px;
   font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   line-height: 1.4;
   white-space: nowrap;
   flex-shrink: 0;
   padding: 2px 8px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 999px;
   color: var(--muted);
 }
 
@@ -1166,7 +1084,10 @@ html:not(.js) .github-subsection {
   display: block;
   margin-top: 10px;
   font-size: 13px;
-  color: var(--muted);
+  /* Blending toward black (not --text) darkens correctly in both
+     themes: --text is near-white in dark mode, so mixing toward it
+     would lighten instead of darken there. */
+  color: color-mix(in srgb, var(--muted) 80%, black 20%);
 }
 
 /* "All projects →" link below the homepage teaser list */
@@ -1174,17 +1095,20 @@ html:not(.js) .github-subsection {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 8px;
-  padding: 10px 0;
+  margin: 8px 0 -4px;
+  padding: 4px 0; /* easier to tap, same spacing */
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.05em;
   color: var(--muted);
   text-decoration: none;
-  transition: color 0.2s;
+  transition:
+    color 0.2s,
+    gap 0.2s;
 }
 .projects-more:hover {
   color: var(--highlight);
+  gap: 12px;
 }
 
 /* Back-link + page heading, used on projects.html */
@@ -1343,20 +1267,6 @@ html:not(.js) .github-subsection {
   content: "→";
 }
 
-/* Screenshot with a caption */
-.shot {
-  margin: 0 0 56px;
-}
-.detail-body .shot {
-  margin: 40px 0 48px;
-}
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--border);
-}
-
 /* The steps of a pipeline, left to right on one line. The squares sit
    on the line and alternate like a chessboard. */
 .flow {
@@ -1462,6 +1372,261 @@ html:not(.js) .github-subsection {
 }
 
 /* ================================================================
+   9c. FERRY MAP, NEXT BOATS AND LIVE RATES
+   The canvas is drawn by js/ferry.js. Its colours are the --map-*
+   variables at the top of this file.
+================================================================ */
+
+/* Small choice button: map controls and currencies. */
+.chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.chip:hover {
+  border-color: var(--highlight);
+}
+.chip[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ferry {
+  margin: 0 0 56px;
+}
+/* The same 1200px the rest of the site uses, so the map stays shorter
+   than the screen on wide monitors. The caption runs full width. */
+.ferry-head,
+.ferry-map,
+.ferry-controls {
+  max-width: 1200px;
+}
+html:not(.js) .ferry {
+  display: none;
+}
+.ferry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 14px;
+}
+.ferry-status {
+  font-variant-numeric: tabular-nums;
+}
+.ferry-status [data-ferry-count] {
+  color: var(--highlight);
+}
+.ferry-views {
+  display: flex;
+  gap: 8px;
+}
+.ferry-map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+/* The ratios are the map views in js/ferry.js, so the space is already
+   the right height before the data arrives. */
+.ferry-map canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.276;
+}
+@media (max-width: 641px) {
+  .ferry-map canvas {
+    aspect-ratio: 1.099;
+  }
+}
+.ferry-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.ferry-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ferry-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  margin-right: 12px;
+  accent-color: var(--highlight);
+}
+.ferry-controls .chip {
+  white-space: nowrap;
+}
+.ferry figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.ferry figcaption a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.ferry figcaption a:hover {
+  color: var(--highlight);
+}
+.ferry.is-failed .ferry-map,
+.ferry.is-failed .ferry-controls,
+.ferry.is-failed .ferry-views {
+  display: none;
+}
+
+/* Next boats, and the live rates on the Telegram bot page */
+.board,
+.rates {
+  padding: 0;
+  margin-bottom: 72px;
+}
+.board h2,
+.rates h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.board label {
+  margin-right: 10px;
+  color: var(--muted);
+}
+.board select {
+  max-width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.board table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.board th,
+.board td,
+.rates th,
+.rates td {
+  padding: 10px 16px 10px 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.board td {
+  white-space: nowrap;
+}
+.board thead th {
+  font-size: 13px;
+  color: var(--muted);
+}
+.board [data-ferry-empty] {
+  margin-top: 20px;
+}
+.rates .chips {
+  margin: 16px 0 20px;
+}
+.rates-out {
+  min-height: 48px;
+}
+.rates table {
+  width: 100%;
+  margin-bottom: 14px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.rates caption {
+  padding-bottom: 10px;
+  text-align: left;
+}
+.rates td {
+  padding-right: 0;
+  text-align: right;
+}
+.rates .detail-note a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .ferry-controls {
+    flex-wrap: wrap;
+  }
+  .ferry-controls input {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  /* The whole network is too wide and thin to read at this size. */
+  .ferry-views {
+    display: none;
+  }
+  .chip {
+    min-height: 44px;
+  }
+
+  /* Next boats: two lines per boat instead of four narrow columns */
+  .board thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .board tr {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    column-gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .board tbody th,
+  .board td {
+    padding: 0;
+    border: 0;
+  }
+  .board tbody th {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+}
+
+/* ================================================================
    10. CONTACT SECTION
    Heading + description + link buttons.
 ================================================================ */
@@ -1501,23 +1666,21 @@ html:not(.js) .github-subsection {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
-  min-height: 48px;
-  padding: 10px 16px;
+  font-size: 13px;
+  padding: 8px 14px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 999px;
   text-decoration: none;
   color: var(--muted);
-  background: none;
-  font-family: inherit;
-  cursor: pointer;
   transition:
     border-color 0.2s,
-    color 0.2s;
+    color 0.2s,
+    background 0.2s;
 }
 .contact-link:hover {
   border-color: var(--highlight);
   color: var(--highlight);
+  background: var(--highlight-glow);
 }
 
 /* ================================================================
@@ -1526,17 +1689,19 @@ html:not(.js) .github-subsection {
 footer {
   position: relative;
   z-index: 1;
-  padding: 24px var(--gutter);
+  padding: 24px 60px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 footer span,
 footer a {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
 }
 footer a {
+  margin: -4px 0;
+  padding: 4px 0;
   text-underline-offset: 3px;
 }
 footer a:hover {
@@ -1575,10 +1740,21 @@ footer a:hover {
 }
 
 /* Reduced motion: for visitors who've asked their device for less motion:
-   no entrance animations, hover lift or smooth scrolling. */
+   no entrance animations, chevron bounce, hover lift or smooth scrolling.
+   Elements that start at opacity:0 are forced visible. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .hero h1,
+  .hero-sub,
+  .hero-cta,
+  .scroll-cue {
+    animation: none;
+    opacity: 1;
+  }
+  .scroll-cue svg {
+    animation: none;
   }
   .js .reveal {
     opacity: 1;
@@ -1631,13 +1807,9 @@ footer a:hover {
    Everything below 768px width gets these overrides.
 ================================================================ */
 @media (max-width: 768px) {
-  :root {
-    --edge: 20px;
-  }
-
   /* Nav */
   #nav {
-    padding: 16px var(--gutter);
+    padding: 16px 20px;
   }
   .nav-links {
     display: none;
@@ -1650,61 +1822,39 @@ footer a:hover {
   } /* Allow mobile menu to be shown  */
 
   /* Hero */
+  .hero {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
   .hero h1 {
     font-size: clamp(32px, 10vw, 52px);
     line-height: 1;
   }
+  .hero-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .scroll-cue {
+    display: none;
+  } /* Not useful on touch */
+  /* Without the scroll cue, a full-height centred hero leaves half a
+     screen of blank space under the buttons. Size it to its content. */
   .hero {
-    padding-top: 120px;
+    min-height: auto;
+    padding-top: 140px;
     padding-bottom: 20px;
   }
-  .ferry {
-    margin-top: 48px;
-  }
-  .ferry-controls {
-    flex-wrap: wrap;
-  }
-  .ferry-controls input {
-    flex-basis: 100%;
-    margin: 0;
-  }
-  /* The whole network is too wide and thin to read at this size. */
-  .ferry-views {
-    display: none;
-  }
-  .chip {
-    min-height: 44px;
-  }
 
-  /* Projects */
-  .project-row--media {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  /* Next boats: two lines per boat instead of four narrow columns */
-  .board thead {
-    position: absolute;
-    clip-path: inset(50%);
-  }
-  .board tr {
-    display: grid;
-    grid-template-columns: auto auto 1fr;
-    column-gap: 20px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .board tbody th,
-  .board td {
-    padding: 0;
-    border: 0;
-  }
-  .board tbody th {
-    grid-row: 1;
-    grid-column: 1 / -1;
+  /* Sections */
+  section {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   /* About */
+  .about-text {
+    max-width: 100%;
+  }
   .stack-subsection,
   .github-subsection {
     margin-top: 70px;
@@ -1721,10 +1871,25 @@ footer a:hover {
   }
 
   /* Contact */
-  .contact-links .btn,
-  .contact-link {
-    width: 100%;
+  .contact-email {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--highlight);
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.contact-email:hover {
+  color: var(--highlight);
+}
+
+.contact-links {
+    flex-direction: column;
+  }
+
+  /* Footer */
+  footer {
     justify-content: center;
-    text-align: center;
+    gap: 20px;
+    padding: 24px 20px;
   }
 }

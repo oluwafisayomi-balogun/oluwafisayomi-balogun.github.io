@@ -36,7 +36,6 @@
         document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
-    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
@@ -74,23 +73,20 @@
 
     <main id="main">
     <section>
-      <a href="/" class="page-back">← Home</a>
-      <h1 class="page-heading">Projects</h1>
-      <p class="page-sub">
+      <a href="/" class="page-back reveal">← Home</a>
+      <h1 class="page-heading reveal">Projects</h1>
+      <p class="page-sub reveal">
         Work, side projects, and things I built to learn something new.
       </p>
 
-      <!-- FULL PROJECT LIST. The first 4 rows match the homepage, same order.
-           TO ADD A PROJECT: duplicate a .project-row block. The filter and
-           the project counts on the homepage read the .project-row-stack
-           line, so there is nothing else to update.
-           Then run: python3 _tools/check_site.py -->
-      <div class="filter" data-filter hidden>
-        <div class="chips" role="group" aria-label="Filter by tool"></div>
-        <p class="filter-count" role="status"></p>
-      </div>
-
+      <!-- =============================================
+        FULL PROJECT LIST. The first 4 rows must match the
+        homepage's featured teaser in index.html, same order.
+        TO ADD A PROJECT: duplicate a .project-row block.
+      ============================================= -->
       <div class="project-list">
+
+        <!-- ============ LIVE PROJECTS (real links): hardest to easiest ============ -->
 
         <a href="/projects/queue-guard/" class="project-row project-row--page reveal">
           <div class="project-row-main">
@@ -200,5 +196,8 @@
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
       <a href="/privacy/">Privacy</a>
     </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
   </body>
 </html>

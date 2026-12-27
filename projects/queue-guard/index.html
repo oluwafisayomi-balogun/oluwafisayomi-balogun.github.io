@@ -36,7 +36,6 @@
         document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
-    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
@@ -74,14 +73,14 @@
 
     <main id="main">
     <section class="detail">
-      <a href="/projects/" class="page-back">← Projects</a>
-      <h1 class="page-heading">Queue Guard</h1>
-      <p class="page-sub">
+      <a href="/projects/" class="page-back reveal">← Projects</a>
+      <h1 class="page-heading reveal">Queue Guard</h1>
+      <p class="page-sub reveal">
         A watchdog for scheduled Buffer posts. It flags sold-out products, moved
         events, dead links and stale dates before a post goes out.
       </p>
 
-      <div class="detail-actions">
+      <div class="detail-actions reveal">
         <a
           href="https://queue-guard.vercel.app"
           class="btn btn-ghost"
@@ -101,7 +100,7 @@
         -->
       </div>
 
-      <dl class="detail-facts">
+      <dl class="detail-facts reveal">
         <div>
           <dt>Role</dt>
           <dd>Solo project, built for the Buffer Commit contest</dd>
@@ -114,13 +113,9 @@
         </div>
       </dl>
 
-      <figure class="shot">
-          <img src="/images/queue-guard-dashboard-800.webp" srcset="/images/queue-guard-dashboard-800.webp 800w, /images/queue-guard-dashboard-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 120px), 1240px" width="1600" height="1000" alt="Queue Guard dashboard listing four errors and two warnings in a queue of six posts, beside a week timeline" />
-        <figcaption>The dashboard after a scan. The shop and its posts are a made-up sample.</figcaption>
-      </figure>
 
 
-      <div class="detail-body">
+      <div class="detail-body reveal">
         <h2>Problem</h2>
         <p>
           Social posts are scheduled days or weeks ahead, and Buffer publishes
@@ -181,11 +176,6 @@
           </div>
         </dl>
 
-        <figure class="shot">
-          <img src="/images/queue-guard-fix-800.webp" srcset="/images/queue-guard-fix-800.webp 800w, /images/queue-guard-fix-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 120px), 1240px" width="1600" height="1000" alt="Queue Guard fix window for a sale that ends before the post goes out, offering to edit, reschedule, park or delete it" />
-        <figcaption>Fixing a post that goes out after the sale it mentions has ended.</figcaption>
-      </figure>
-
         <h2>Hardest parts</h2>
         <ul>
           <li>Buffer's refresh tokens work once, and sending one twice cancels the whole connection. The browser and the daily check can both need a new token at the same moment, so each refresh happens under a Postgres row lock and is saved before the lock is released.</li>
@@ -206,5 +196,8 @@
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
       <a href="/privacy/">Privacy</a>
     </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
   </body>
 </html>
