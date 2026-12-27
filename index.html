@@ -3,62 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Oluwafisayomi Balogun · Backend Developer & Data Engineer</title>
-    <meta
-      name="description"
-      content="Oluwafisayomi Balogun, self-taught backend developer and data engineer based in Nigeria. Python, data pipelines, APIs."
-    />
+    <title>Oluwafisayomi Balogun · Backend Developer &amp; Data Engineer</title>
+    <meta name="description" content="Oluwafisayomi Balogun, self-taught backend developer and data engineer based in Nigeria. Python, data pipelines, APIs." />
+    <link rel="canonical" href="https://fisayo.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Oluwafisayomi Balogun" />
-    <meta property="og:title" content="Oluwafisayomi Balogun · Backend Developer & Data Engineer" />
-    <meta
-      property="og:description"
-      content="Self-taught backend developer and data engineer based in Nigeria. Python, data pipelines, APIs."
-    />
+    <meta property="og:title" content="Oluwafisayomi Balogun · Backend Developer &amp; Data Engineer" />
+    <meta property="og:description" content="Oluwafisayomi Balogun, self-taught backend developer and data engineer based in Nigeria. Python, data pipelines, APIs." />
     <meta property="og:url" content="https://fisayo.dev/" />
-    <meta property="og:image" content="https://fisayo.dev/og-image.png" />
+    <meta property="og:image" content="https://fisayo.dev/og/home.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Oluwafisayomi Balogun's portfolio homepage: Backend &amp; data engineer."
-    />
+    <meta property="og:image:alt" content="Oluwafisayomi Balogun · Backend Developer &amp; Data Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://fisayo.dev/og-image.png" />
-    <meta name="twitter:title" content="Oluwafisayomi Balogun · Backend Developer & Data Engineer" />
-    <meta
-      name="twitter:description"
-      content="Self-taught backend developer and data engineer based in Nigeria. Python, data pipelines, APIs."
-    />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <!-- =============================================
-      FONT
-      DM Mono → the one typeface used across the whole site.
-      Self-hosted (fonts/, @font-face in styles.css) rather than
-      loaded from Google Fonts: that stylesheet blocked first paint
-      on two extra connections, which on mobile data meant seconds
-      of the previous page staying on screen after a tap.
-      Preloading the regular weight lets it arrive with the CSS.
-    ============================================= -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- DM Mono is self-hosted (fonts/, @font-face in styles.css), so no
+         other site can delay first paint. Preloading the regular weight
+         lets it arrive with the CSS. -->
     <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/styles.css" />
 
-    <!-- All styles live in css/styles.css -->
-    <link rel="stylesheet" href="css/styles.css" />
-
-    <!-- Fetch /projects/ in the background so tapping through is instant -->
+    <!-- Fetched in the background so opening it is instant -->
     <link rel="prefetch" href="/projects/" />
 
-    <!-- Set the theme before first paint, so there's no flash of the
-         wrong theme while js/main.js (loaded at end of body) runs. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Oluwafisayomi Balogun",
+        "alternateName": "Fisayo",
+        "url": "https://fisayo.dev/",
+        "jobTitle": "Backend developer and data engineer",
+        "email": "mailto:hello@fisayo.dev",
+        "knowsAbout": [
+          "Python",
+          "Data pipelines",
+          "APIs",
+          "PostgreSQL"
+        ],
+        "sameAs": [
+          "https://github.com/oluwafisayomi-balogun",
+          "https://www.linkedin.com/in/oluwafisayomi-balogun/",
+          "https://www.upwork.com/freelancers/oluwafisayomib"
+        ]
+      }
+    </script>
+
+    <!-- Set the theme before first paint, so the wrong one never flashes.
+         Reading localStorage throws when a browser blocks site data. -->
     <script>
       (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.classList.add("js");
-        var saved = localStorage.getItem("theme");
-        var prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
-        document.documentElement.dataset.theme =
-          saved || (prefersDark ? "dark" : "light");
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
     </script>
   </head>
@@ -85,94 +86,39 @@
         </div>
       </div>
     </div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- =============================================
-      NAVIGATION
-      Fixed top bar. Logo left, links right.
-      - Desktop: links visible, hamburger hidden
-      - Mobile: links hidden, hamburger shown
-      JS adds .scrolled on scroll → frosted glass
-      JS adds .nav-open on hamburger click → mobile menu
-    ============================================= -->
-    <nav id="nav">
+    <!-- NAVIGATION: the same on every page. Links on desktop, hamburger on mobile. -->
+    <nav id="nav" aria-label="Main">
       <a class="nav-logo" href="/">~/fisayo</a>
-
-      <!-- Desktop nav links (hidden on mobile via CSS) -->
       <div class="nav-links">
         <a href="/projects/">/Projects</a>
         <a href="#about">/About</a>
         <a href="#contact">/Contact</a>
         <button class="theme-toggle" aria-label="Toggle theme" type="button">
-          <svg
-            class="icon-sun"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <circle cx="12" cy="12" r="4" />
-            <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-            />
-          </svg>
-          <svg
-            class="icon-moon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="theme-toggle-label">Theme</span>
         </button>
       </div>
-
-      <!-- Hamburger button (only visible on mobile via CSS) -->
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span>
         <span></span>
         <span></span>
       </button>
     </nav>
-
-    <!-- Mobile menu panel — toggled by hamburger button via JS -->
     <div class="mobile-menu" id="mobileMenu">
       <a href="/projects/">/Projects</a>
       <a href="#about">/About</a>
       <a href="#contact">/Contact</a>
       <button class="theme-toggle" aria-label="Toggle theme" type="button">
-        <svg
-          class="icon-sun"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path
-            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-          />
-        </svg>
-        <svg
-          class="icon-moon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <span class="theme-toggle-label">Theme</span>
       </button>
     </div>
 
+    <main id="main">
     <!-- =============================================
       HERO SECTION
       First thing visitors see. Full viewport height.
@@ -213,13 +159,14 @@
     <!-- =============================================
       PROJECTS SECTION (homepage teaser)
       Row-list of the top 4 most complex/useful projects.
-      Full catalog of all 8 lives on projects/index.html.
-      Each row is an <a> tag — whole row is clickable.
+      The full list is projects/index.html. The two must match, in order
+      (_tools/check_site.py reports it if they drift).
+      Each row is an <a> tag: whole row is clickable.
       TO ADD A PROJECT: duplicate a .project-row block, and also
       add it to projects/index.html so it appears in the full catalog.
     ============================================= -->
     <section id="projects">
-      <div class="section-label reveal">~/projects</div>
+      <h2 class="section-label reveal">~/projects</h2>
 
       <div class="project-list">
         <a
@@ -304,7 +251,7 @@
       TO ADD A SKILL: duplicate a .stack-item block.
     ============================================= -->
     <section id="about">
-      <div class="section-label reveal">~/about</div>
+      <h2 class="section-label reveal">~/about</h2>
 
       <!-- Bio text -->
       <div class="about-text reveal">
@@ -343,159 +290,159 @@
       </div>
 
       <!-- Tech stack subgroup: its own label, full-width wrapped tags.
-           Icon greys out until hovered, no dots/colour-coding —
+           Icon greys out until hovered, no dots or colour coding:
            one accent for everything. -->
       <div class="stack-subsection reveal">
-        <div class="section-label stack-subsection-label">~/stack</div>
+        <h2 class="section-label stack-subsection-label">~/stack</h2>
         <div class="tool-list">
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/python-original.svg"
+              src="/icons/python-original.svg"
               alt=""
             />Python</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon icon-dark"
-              src="icons/flask-original.svg"
+              src="/icons/flask-original.svg"
               alt=""
             />Flask</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/postgresql-original.svg"
+              src="/icons/postgresql-original.svg"
               alt=""
             />PostgreSQL</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/sqlite-original.svg"
+              src="/icons/sqlite-original.svg"
               alt=""
             />SQLite</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/docker-original.svg"
+              src="/icons/docker-original.svg"
               alt=""
             />Docker</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/googlecloud-original.svg"
+              src="/icons/googlecloud-original.svg"
               alt=""
             />Cloud Run</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon icon-dark"
-              src="icons/amazonwebservices-original-wordmark.svg"
+              src="/icons/amazonwebservices-original-wordmark.svg"
               alt=""
             />AWS S3</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon icon-mono"
-              src="icons/render.svg"
+              src="/icons/render.svg"
               alt=""
             />Render</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon icon-mono"
-              src="icons/flydotio.svg"
+              src="/icons/flydotio.svg"
               alt=""
             />Fly.io</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/qgis.svg"
+              src="/icons/qgis.svg"
               alt=""
             />QGIS</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/claude.svg"
+              src="/icons/claude.svg"
               alt=""
             />Claude</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon icon-dark"
-              src="icons/openai.svg"
+              src="/icons/openai.svg"
               alt=""
             />ChatGPT</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/nodejs-original.svg"
+              src="/icons/nodejs-original.svg"
               alt=""
             />Node.js</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/javascript-original.svg"
+              src="/icons/javascript-original.svg"
               alt=""
             />JavaScript</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/typescript-original.svg"
+              src="/icons/typescript-original.svg"
               alt=""
             />TypeScript</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon icon-dark"
-              src="icons/express-original.svg"
+              src="/icons/express-original.svg"
               alt=""
             />Express</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon icon-dark"
-              src="icons/pandas-original.svg"
+              src="/icons/pandas-original.svg"
               alt=""
             />Pandas</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/playwright-original.svg"
+              src="/icons/playwright-original.svg"
               alt=""
             />Playwright</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/githubactions-original.svg"
+              src="/icons/githubactions-original.svg"
               alt=""
             />GitHub Actions</span
           >
           <span class="tool-tag"
             ><img
               width="16" height="16" class="tool-icon"
-              src="icons/googlesheets.svg"
+              src="/icons/googlesheets.svg"
               alt=""
             />Google Sheets API</span
           >
         </div>
       </div>
 
-      <!-- GitHub contribution graph — cells are built by js/main.js
+      <!-- GitHub contribution graph: cells are built by js/main.js
            from live data. The whole block is removed if the fetch fails. -->
       <div class="github-subsection reveal" id="github-graph">
-        <div class="section-label stack-subsection-label">~/github</div>
-        <div class="gh-scroll">
+        <h2 class="section-label stack-subsection-label">~/github</h2>
+        <div class="gh-scroll" tabindex="0" role="group" aria-label="Contribution graph, scrolls sideways on small screens">
           <div class="gh-graph">
             <div class="gh-months" aria-hidden="true"></div>
             <div class="gh-cells" role="img" aria-label="GitHub contributions over the last year"></div>
@@ -528,7 +475,7 @@
     ============================================= -->
     <section id="contact">
       <div class="reveal">
-        <div class="contact-heading">Reach out to me</div>
+        <h2 class="contact-heading">Reach out to me</h2>
         <p class="contact-desc">
           If you're building something that you think I'll be interested in, do
           reach out at <a href="mailto:hello@fisayo.dev" class="contact-email">hello@fisayo.dev</a>.
@@ -540,35 +487,35 @@
           <a
             href="https://github.com/oluwafisayomi-balogun"
             target="_blank"
+            rel="noopener"
             class="contact-link"
             >↗ GitHub</a
           >
           <a
             href="https://www.linkedin.com/in/oluwafisayomi-balogun/"
             target="_blank"
+            rel="noopener"
             class="contact-link"
             >↗ LinkedIn</a
           >
           <a
             href="https://www.upwork.com/freelancers/oluwafisayomib"
             target="_blank"
+            rel="noopener"
             class="contact-link"
             >↗ Upwork</a
           >
         </div>
       </div>
     </section>
+    </main>
 
-    <!-- =============================================
-      FOOTER
-      Edit: name, year, tagline.
-    ============================================= -->
     <footer>
       <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
+      <a href="/privacy/">Privacy</a>
     </footer>
 
-    <!-- Script at end of <body> so all HTML elements
-         exist before JS tries to query them. -->
-    <script src="js/main.js"></script>
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
   </body>
 </html>

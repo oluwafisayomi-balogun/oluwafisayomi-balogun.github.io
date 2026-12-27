@@ -1,21 +1,20 @@
 /* ================================================================
-   FISAYO BALOGUN — PORTFOLIO JAVASCRIPT
+   FISAYO BALOGUN PORTFOLIO JAVASCRIPT
    File: js/main.js
 
    TABLE OF CONTENTS
    -----------------
    0.  Preloader
-   1.  Scroll to top on load
+   1.  Logo
    2.  Nav scroll behaviour
    3.  Hamburger menu (mobile)
    4.  Theme toggle (light/dark)
    5.  Scroll reveal
-   6.  Featured projects drift check
-   7.  Live chess.com rating
-   8.  GitHub contribution graph
-   9.  Lagos local time
-   10. Footer year
-   11. Page-leave loading bar
+   6.  Live chess.com rating
+   7.  GitHub contribution graph
+   8.  Lagos local time
+   9. Footer year
+   10. Page-leave loading bar
 
    NOTE: This script is at the END of <body> in index.html.
    All HTML elements exist before this code runs, so
@@ -26,7 +25,7 @@
 /* ================================================================
    0. PRELOADER
    Shown on the first page load of a browsing session, then again
-   only after 15 minutes have passed — not on refreshes or internal
+   only after 15 minutes have passed: not on refreshes or internal
    link clicks between pages (e.g. /projects -> /#about), which
    would replay it annoyingly.
 ================================================================ */
@@ -69,13 +68,9 @@ if (preloader) {
 
 
 /* ================================================================
-   1. SCROLL TO TOP ON LOAD
-   Forces the page to start at the top on every load/refresh.
-   Browsers sometimes remember scroll position — this overrides that.
+   1. LOGO
 ================================================================ */
-window.scrollTo(0, 0);
-
-/* On the homepage, clicking the logo should just scroll to top —
+/* On the homepage, clicking the logo should just scroll to top,
    not navigate to "/" again (full reload) or leave a stray "#"
    in the URL. */
 const navLogo = document.querySelector('.nav-logo');
@@ -98,9 +93,9 @@ if (navLogo && (location.pathname === '/' || location.pathname === '/index.html'
 ================================================================ */
 const nav = document.getElementById('nav');
 
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
-});
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll(); // the browser may restore a scrolled position
 
 
 /* ================================================================
@@ -148,16 +143,16 @@ document.addEventListener('keydown', (e) => {
 /* ================================================================
    4. THEME TOGGLE (LIGHT/DARK)
    Sets data-theme="dark" on <html> when active. CSS variables in
-   styles.css read that attribute — see :root[data-theme="dark"].
+   styles.css read that attribute: see :root[data-theme="dark"].
 
    The INITIAL theme (saved choice → OS preference → light) is
    applied by a small inline script in <head>, before this file
-   loads — that avoids a flash of the wrong theme on page load.
+   loads: that avoids a flash of the wrong theme on page load.
    This section only handles the click toggle.
 
    Every element with class "theme-toggle" flips the theme when
    clicked (there's one in the desktop nav and one in the mobile
-   menu — both stay in sync since they just read/set the same
+   menu: both stay in sync since they just read/set the same
    <html> attribute).
 ================================================================ */
 const root = document.documentElement;
@@ -168,7 +163,7 @@ document.querySelectorAll('.theme-toggle').forEach((btn) => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     const applyTheme = () => {
       root.dataset.theme = next;
-      localStorage.setItem('theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
     };
 
     // Circular reveal that grows from the clicked button.
@@ -216,7 +211,7 @@ document.querySelectorAll('.theme-toggle').forEach((btn) => {
    Adds .visible when the element enters the viewport.
    CSS transitions in styles.css do the actual animation.
 
-   threshold: 0 — triggers as soon as any part of the element enters
+   threshold: 0: triggers as soon as any part of the element enters
    the viewport. (A % threshold made tall blocks, like the stack grid
    on mobile, wait far too long to appear.)
 
@@ -224,11 +219,11 @@ document.querySelectorAll('.theme-toggle').forEach((btn) => {
    elements enter the viewport at the same time.
 
    Elements already on screen when the page loads (e.g. the whole top
-   of /projects) skip the animation entirely — dropping .reveal before
+   of /projects) skip the animation entirely: dropping .reveal before
    first paint means they show up with the page instead of fading in
    after it, which read as the page lagging.
 
-   unobserve() stops watching after reveal — animates only once.
+   unobserve() stops watching after reveal: animates only once.
 ================================================================ */
 const revealObserver = new IntersectionObserver((entries) => {
   // Count only entering elements: `entries` also holds ones that just
@@ -258,61 +253,7 @@ document.querySelectorAll('.reveal').forEach((el) => {
 
 
 /* ================================================================
-   6. FEATURED PROJECTS DRIFT CHECK (homepage only)
-   The homepage's featured project-list is hand-maintained and must
-   always mirror the first N rows of projects/index.html, in the same
-   order. Nothing else catches it if they fall out of sync, so this
-   fetches /projects at runtime and compares titles, warning loudly
-   (not just in the console) if they don't match.
-
-   Gated on #projects existing — only index.html has that id.
-   Fails silently on file:// (fetch is blocked cross-file there); it
-   only ever runs for real once the site is actually served over http.
-================================================================ */
-const homepageProjectsSection = document.getElementById('projects');
-if (homepageProjectsSection) {
-  const featuredTitles = Array.from(
-    homepageProjectsSection.querySelectorAll('.project-row-title')
-  ).map((el) => el.textContent.trim());
-
-  fetch('/projects/')
-    .then((res) => res.text())
-    .then((html) => {
-      const fullList = new DOMParser().parseFromString(html, 'text/html');
-      const topTitles = Array.from(
-        fullList.querySelectorAll('.project-row-title')
-      )
-        .slice(0, featuredTitles.length)
-        .map((el) => el.textContent.trim());
-
-      const inSync =
-        featuredTitles.length === topTitles.length &&
-        featuredTitles.every((title, i) => title === topTitles[i]);
-
-      if (!inSync) {
-        console.warn(
-          '[projects out of sync] Homepage featured projects must match ' +
-            'the top of /projects, in order.\n' +
-            'Homepage: ' + featuredTitles.join(' | ') + '\n' +
-            '/projects: ' + topTitles.join(' | ')
-        );
-
-        const banner = document.createElement('div');
-        banner.textContent =
-          '⚠ Featured projects are out of sync with /projects — see console.';
-        banner.style.cssText =
-          'position:fixed;bottom:0;left:0;right:0;z-index:9999;' +
-          'background:#c0392b;color:#fff;font:14px var(--font-mono, monospace);' +
-          'padding:10px 16px;text-align:center;';
-        document.body.appendChild(banner);
-      }
-    })
-    .catch(() => {});
-}
-
-
-/* ================================================================
-   7. LIVE CHESS.COM RATING
+   6. LIVE CHESS.COM RATING
    Public chess.com API, no auth. Shows the highest of the player's
    rapid/blitz/bullet ratings. The last value is cached in localStorage
    and shown immediately, then replaced by a fresh fetch on every load.
@@ -354,7 +295,7 @@ if (homepageProjectsSection) {
 
 
 /* ================================================================
-   8. GITHUB CONTRIBUTION GRAPH
+   7. GITHUB CONTRIBUTION GRAPH
    GitHub has no unauthenticated endpoint for the contribution
    calendar, so this uses github-contributions-api.jogruber.de, a
    public proxy that scrapes the profile page. Cached in localStorage
@@ -442,7 +383,7 @@ if (homepageProjectsSection) {
 
 
 /* ================================================================
-   9. LAGOS LOCAL TIME
+   8. LAGOS LOCAL TIME
    Shows the current time in Lagos inside the hero sentence, so
    visitors in other time zones can see my hours at a glance.
    Hidden in the HTML until this runs, so no-JS visitors just see
@@ -471,7 +412,7 @@ if (homepageProjectsSection) {
 
 
 /* ================================================================
-   10. FOOTER YEAR
+   9. FOOTER YEAR
    Keeps the © year current. The HTML holds a hard-coded year as
    the fallback for no-JS visitors.
 ================================================================ */
@@ -481,10 +422,10 @@ document.querySelectorAll('.footer-year').forEach(function (el) {
 
 
 /* ================================================================
-   11. PAGE-LEAVE LOADING BAR
+   10. PAGE-LEAVE LOADING BAR
    On a slow mobile connection the old page can sit on screen for a
    few seconds after tapping a link to another page, with the
-   browser's own progress bar barely moving — so people tap again.
+   browser's own progress bar barely moving: so people tap again.
    This shows an animated bar at the top the instant they tap.
 
    Only for same-site links to a different page: not new tabs,

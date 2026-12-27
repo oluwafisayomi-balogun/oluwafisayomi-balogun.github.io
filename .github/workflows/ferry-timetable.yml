@@ -1,0 +1,55 @@
+# Keeps the timetable behind the Lagos Ferry Map page up to date.
+#
+# Every Monday morning it downloads the public GTFS feed and rebuilds
+# data/ferry.json. If nothing changed, it stops there. If the timetable
+# changed, it commits that one file to main and republishes the site.
+#
+# To run it at any time: Actions tab > Ferry timetable > Run workflow.
+# If a run fails, GitHub emails you and the site keeps the old timetable.
+name: Ferry timetable
+
+on:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays, 6:17 AM in Lagos
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit data/ferry.json
+  pages: write # republish the site
+
+concurrency:
+  group: ferry-timetable
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Download the feed
+        run: >
+          curl --fail --silent --show-error --location
+          --retry 3 --max-time 60 --max-filesize 20000000
+          --output "$RUNNER_TEMP/feed.zip" https://lagosferries.com/gtfs.zip
+
+      - name: Rebuild the timetable
+        run: python3 _tools/build_ferry_data.py "$RUNNER_TEMP/feed.zip"
+
+      - name: Commit and republish if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/ferry.json; then
+            echo "The timetable has not changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ferry.json
+          git commit -m "Update the ferry timetable"
+          git push origin HEAD:main
+          # GitHub Pages ignores commits made by a workflow, so ask for a build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

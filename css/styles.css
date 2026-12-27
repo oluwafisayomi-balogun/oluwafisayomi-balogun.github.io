@@ -1,18 +1,20 @@
 /* ================================================================
-   FISAYO BALOGUN — PORTFOLIO STYLES
+   FISAYO BALOGUN PORTFOLIO STYLES
    File: css/styles.css
 
    TABLE OF CONTENTS
    -----------------
-   1.  CSS Variables  (colour palette — edit here)
+   1.  CSS Variables  (colour palette: edit here)
    2.  Reset & Base
    3.  Background texture
    4.  Navigation (desktop)
-   5.  Navigation (mobile — hamburger menu)
+   5.  Navigation (mobile: hamburger menu)
    6.  Hero section
    7.  Section shared styles
    8.  About section
    9.  Projects section
+   9b. Project detail pages
+   9c. Ferry map and live rates (detail pages)
    10. Contact section
    11. Footer
    12. Scroll reveal animation
@@ -51,31 +53,39 @@
 }
 
 /* ================================================================
-   1. CSS VARIABLES — COLOUR PALETTE
+   1. CSS VARIABLES: COLOUR PALETTE
    Edit values here and the whole site updates automatically.
 ================================================================ */
 :root {
-  /* Brand Accent — monochrome: the accent is the ink colour itself */
+  /* Brand Accent: monochrome: the accent is the ink colour itself */
   --accent: #1c1b1f; /* Ink: links, active states */
   --accent-strong: #000000; /* Pure black: emphasis            */
 
-  /* Highlight — burnt orange, ONLY for hovers and underlines */
+  /* Highlight: burnt orange, ONLY for hovers and underlines */
   --highlight: #bf4e0a;
   --highlight-glow: rgba(191, 78, 10, 0.08);
 
-  /* Light Base — warm paper */
+  /* Light Base: warm paper */
   --bg: #faf9f6; /* Page background                                 */
   --text: #1c1b1f; /* Primary readable text                           */
   --muted: #66646b; /* Secondary / greyed-out text                     */
   --border: #e4e1da; /* Borders and dividers                            */
 
-  /* Typography — one typeface everywhere */
+  /* Typography: one typeface everywhere */
   --font-display:
     "DM Mono", monospace; /* Headlines                            */
   --font-mono: "DM Mono", monospace; /* Everything else                      */
+
+  /* Ferry map */
+  --map-water: #e6e9e6;
+  --map-shore: #d3d8d4;
+  --map-route: #b3b5b4;
+  --map-jetty: #66646b;
+
+  color-scheme: light;
 }
 
-/* Dark theme — activated via [data-theme="dark"] on <html>, set by js/main.js.
+/* Dark theme: activated via [data-theme="dark"] on <html>, set by js/main.js.
    Same variable names, dark values. Everything downstream just works. */
 :root[data-theme="dark"] {
   --accent: #f2f1ed;
@@ -88,6 +98,13 @@
   --text: #f2f1ed;
   --muted: #9a98a0;
   --border: #2a2a2a;
+
+  --map-water: #15191a;
+  --map-shore: #252b2c;
+  --map-route: #434849;
+  --map-jetty: #9a98a0;
+
+  color-scheme: dark;
 }
 
 /* Dark theme: body copy sits a step below full brightness so the medium-
@@ -106,7 +123,7 @@
   color: var(--text);
 }
 
-/* Keyboard focus — visible on every interactive element. :focus-visible
+/* Keyboard focus: visible on every interactive element. :focus-visible
    means mouse clicks don't trigger it. */
 :focus-visible {
   outline: 2px solid var(--highlight);
@@ -114,7 +131,25 @@
   border-radius: 2px;
 }
 
-/* Theme toggle transition — the new theme reveals outward as a circle
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1100;
+  padding: 10px 16px;
+  background: var(--text);
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Theme toggle transition: the new theme reveals outward as a circle
    centered on the toggle button, like a light switching on/off at that
    exact spot. The clip-path circle is animated directly in js/main.js
    (WAAPI on the ::view-transition-new pseudo-element) with pixel coords
@@ -163,7 +198,7 @@ html:not(.js) .preloader {
   display: none;
 }
 
-/* No box, no border — just the monospace text sitting directly on
+/* No box, no border: just the monospace text sitting directly on
    the page background. Two real command/output pairs (whoami →
    fisayo, then a second command → the job title), since a single
    "whoami" wouldn't realistically print a job title. */
@@ -287,6 +322,9 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-mono);
@@ -295,10 +333,23 @@ body {
   overflow-x: hidden; /* Prevent horizontal scroll from animations */
 }
 
+main {
+  flex: 1; /* keeps the footer at the bottom of short pages */
+}
+
+.page-heading,
+.page-sub,
+.detail h2,
+.detail p,
+.detail li,
+.detail dd {
+  text-wrap: pretty;
+}
+
 /* ================================================================
    3. BACKGROUND TEXTURE
 
-   body::after — faint chessboard, fading toward the edges.
+   body::after: faint chessboard, fading toward the edges.
    pointer-events: none so it never blocks clicks.
 ================================================================ */
 body::after {
@@ -322,11 +373,11 @@ body::after {
 }
 
 /* ================================================================
-   4. NAVIGATION — DESKTOP
+   4. NAVIGATION: DESKTOP
    Fixed at top. Transparent by default.
    JS adds .scrolled when window.scrollY > 20 → frosted glass.
 ================================================================ */
-nav {
+#nav {
   position: fixed;
   top: 0;
   left: 0;
@@ -342,7 +393,7 @@ nav {
     background 0.3s;
 }
 
-nav.scrolled {
+#nav.scrolled {
   border-color: var(--border);
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: blur(20px);
@@ -377,10 +428,12 @@ nav.scrolled {
   position: absolute;
   bottom: -2px;
   left: 0;
-  width: 0;
+  width: 100%;
   height: 1px;
   background: var(--highlight);
-  transition: width 0.25s ease;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
 }
 
 .nav-links a:hover {
@@ -388,13 +441,13 @@ nav.scrolled {
 }
 .nav-links a:hover::after,
 .nav-links a[aria-current="page"]::after {
-  width: 100%;
+  transform: none;
 }
 .nav-links a[aria-current="page"] {
   color: var(--text);
 }
 
-/* Theme toggle — sun/moon icon button, sits at the end of the nav links */
+/* Theme toggle: sun/moon icon button, sits at the end of the nav links */
 .theme-toggle {
   display: flex;
   align-items: center;
@@ -429,7 +482,7 @@ nav.scrolled {
 } /* shown only inside the mobile menu */
 
 /* ================================================================
-   5. NAVIGATION — MOBILE HAMBURGER MENU
+   5. NAVIGATION: MOBILE HAMBURGER MENU
    Hamburger button: three horizontal bars that animate into an X.
    .nav-open (added by JS) slides the mobile menu down.
 ================================================================ */
@@ -443,7 +496,8 @@ nav.scrolled {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px;
+  padding: 14px 11px;
+  margin: -10px -7px; /* 44px to tap, without moving the bars */
   z-index: 600;
 }
 
@@ -526,7 +580,7 @@ nav.scrolled {
   padding-left: 8px;
 }
 
-/* Theme toggle row inside the mobile menu — same look as the links */
+/* Theme toggle row inside the mobile menu: same look as the links */
 .mobile-menu .theme-toggle {
   width: auto;
   height: auto;
@@ -628,7 +682,7 @@ nav.scrolled {
   animation: fadeUp 0.8s 0.65s forwards;
 }
 
-/* Shared button base — rounded pills */
+/* Shared button base: rounded pills */
 .btn {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -642,7 +696,7 @@ nav.scrolled {
     border-color 0.2s ease;
 }
 
-/* Outline pill — ink border + text, fills ink on hover */
+/* Outline pill: ink border + text, fills ink on hover */
 .btn-ghost {
   border-color: var(--text);
   color: var(--text);
@@ -720,7 +774,7 @@ section {
 
 /* The projects→about gap (a sum of two sections' padding) is kept equal
    to the about→stack gap (a single margin-top of 100px), so all three
-   "segments" — projects, about, stack — read as evenly spaced. */
+   "segments": projects, about, stack: read as evenly spaced. */
 #projects {
   padding-bottom: 50px;
 }
@@ -733,6 +787,7 @@ section {
 .section-label {
   font-family: var(--font-mono);
   font-size: 13px;
+  font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--accent);
   margin-bottom: 24px;
@@ -757,7 +812,7 @@ section {
   font-weight: 500;
 }
 
-/* "~/stack" subsection — its own small label, tags span the full
+/* "~/stack" subsection: its own small label, tags span the full
    section width instead of being squeezed into a sidebar column. */
 .stack-subsection {
   margin-top: 100px;
@@ -766,7 +821,7 @@ section {
   margin-bottom: 16px;
 }
 
-/* Flat, ungrouped tool tags — dotless, one shared accent colour.
+/* Flat, ungrouped tool tags: dotless, one shared accent colour.
    Each tag is its own pill sized to its content, so it wraps freely
    instead of fighting a fixed-width row like the old icon rows did. */
 .tool-list {
@@ -810,7 +865,7 @@ section {
   opacity: 1;
 }
 
-/* Render's logo is solid black — invert it to white in dark theme so it
+/* Render's logo is solid black: invert it to white in dark theme so it
    doesn't disappear against the near-black tag background. */
 :root[data-theme="dark"] .tool-icon.icon-mono {
   filter: grayscale(1) invert(1);
@@ -831,7 +886,7 @@ section {
   opacity: 1;
 }
 
-/* "~/github" subsection — contribution graph built by js/main.js.
+/* "~/github" subsection: contribution graph built by js/main.js.
    Cells shade from the border colour up to the full highlight, so it
    follows the one-accent rule instead of GitHub green. */
 .github-subsection {
@@ -843,7 +898,7 @@ section {
   overflow-x: auto;
   padding-bottom: 4px;
 }
-/* Cells stretch to fill the width, but never shrink below ~10px —
+/* Cells stretch to fill the width, but never shrink below ~10px,
    on narrow screens the graph scrolls instead. --gh-weeks is set by JS. */
 .gh-graph {
   min-width: calc(var(--gh-weeks, 53) * 13px);
@@ -892,6 +947,8 @@ section {
   color: var(--muted);
 }
 .gh-total {
+  margin: -4px 0;
+  padding: 4px 0; /* easier to tap, same spacing */
   color: var(--text);
   text-decoration: underline;
   text-decoration-color: var(--highlight);
@@ -936,7 +993,7 @@ section {
 /* .js .reveal.visible sets a 0.4s transform transition (for its scroll-in fade).
    It out-specifies .project-row's 0.2s (2 classes vs 1), so once an element
    has settled into .reveal.visible, leaving hover used that 0.4s transition
-   instead — the lift went up snappily but came back down slower. Pin
+   instead: the lift went up snappily but came back down slower. Pin
    the transform transition back to 0.2s at the same specificity so both
    directions of the hover lift stay snappy. */
 .js .project-row.reveal.visible {
@@ -959,7 +1016,7 @@ section {
   color: var(--highlight);
 }
 
-/* Single block — no side-by-side tools column. Same 1200px cap as the
+/* Single block: no side-by-side tools column. Same 1200px cap as the
    about-section bio text, for consistency. */
 .project-row-main {
   max-width: 1200px;
@@ -1028,7 +1085,7 @@ section {
   margin-top: 10px;
   font-size: 13px;
   /* Blending toward black (not --text) darkens correctly in both
-     themes — --text is near-white in dark mode, so mixing toward it
+     themes: --text is near-white in dark mode, so mixing toward it
      would lighten instead of darken there. */
   color: color-mix(in srgb, var(--muted) 80%, black 20%);
 }
@@ -1038,7 +1095,8 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  margin: 8px 0 -4px;
+  padding: 4px 0; /* easier to tap, same spacing */
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -1084,7 +1142,7 @@ section {
 }
 
 /* ================================================================
-   PROJECT DETAIL PAGES (projects/<name>/index.html)
+   9b. PROJECT DETAIL PAGES (projects/<name>/index.html)
    Reuses .page-back, .page-heading, .page-sub and .btn-ghost.
 ================================================================ */
 .detail .page-sub {
@@ -1128,8 +1186,9 @@ section {
 .detail-actions .btn[data-tip]:focus-visible::after {
   opacity: 1;
 }
-/* Touch screens have no hover, so the tooltip would only flash on tap. */
-@media (hover: none) {
+/* Touch screens have no hover, so the tooltip would only flash on tap.
+   On narrow screens it would also make the page wider than the screen. */
+@media (hover: none), (max-width: 768px) {
   .detail-actions .btn[data-tip]::after {
     display: none;
   }
@@ -1208,10 +1267,235 @@ section {
   content: "→";
 }
 
+/* Previous and next project */
+.detail-next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 80px;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--border);
+}
+.detail-next a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.detail-next a:hover {
+  color: var(--highlight);
+}
+.detail-next a[rel="next"] {
+  grid-column: 2;
+  text-align: right;
+}
+.detail-next span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 @media (max-width: 768px) {
   .detail-facts > div {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+}
+
+/* ================================================================
+   9c. FERRY MAP AND LIVE RATES
+   The canvas is drawn by js/ferry.js. Its colours are the --map-*
+   variables at the top of this file.
+================================================================ */
+
+/* Small choice button: map controls and currencies. */
+.chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.chip:hover {
+  border-color: var(--highlight);
+}
+.chip[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ferry {
+  margin: 0 0 56px;
+}
+/* The same 1200px the rest of the site uses, so the map stays shorter
+   than the screen on wide monitors. The caption runs full width. */
+.ferry-head,
+.ferry-map,
+.ferry-controls {
+  max-width: 1200px;
+}
+html:not(.js) .ferry {
+  display: none;
+}
+.ferry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 14px;
+}
+.ferry-status {
+  font-variant-numeric: tabular-nums;
+}
+.ferry-status [data-ferry-count] {
+  color: var(--highlight);
+}
+.ferry-views {
+  display: flex;
+  gap: 8px;
+}
+.ferry-map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+/* The ratios are the map views in js/ferry.js, so the space is already
+   the right height before the data arrives. */
+.ferry-map canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.276;
+}
+@media (max-width: 641px) {
+  .ferry-map canvas {
+    aspect-ratio: 1.099;
+  }
+}
+.ferry-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.ferry-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ferry-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  margin-right: 12px;
+  accent-color: var(--highlight);
+}
+.ferry-controls .chip {
+  white-space: nowrap;
+}
+.ferry figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.ferry figcaption a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.ferry figcaption a:hover {
+  color: var(--highlight);
+}
+.ferry.is-failed .ferry-map,
+.ferry.is-failed .ferry-controls,
+.ferry.is-failed .ferry-views {
+  display: none;
+}
+
+/* Live rates on the Telegram bot page */
+.rates {
+  padding: 0;
+  margin-bottom: 72px;
+}
+.rates h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.rates th,
+.rates td {
+  padding: 10px 16px 10px 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.rates .chips {
+  margin: 16px 0 20px;
+}
+.rates-out {
+  min-height: 48px;
+}
+.rates table {
+  width: 100%;
+  margin-bottom: 14px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.rates caption {
+  padding-bottom: 10px;
+  text-align: left;
+}
+.rates td {
+  padding-right: 0;
+  text-align: right;
+}
+.rates .detail-note a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .ferry-controls {
+    flex-wrap: wrap;
+  }
+  .ferry-controls input {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  /* The whole network is too wide and thin to read at this size. */
+  .ferry-views {
+    display: none;
+  }
+  .chip {
+    min-height: 44px;
   }
 }
 
@@ -1261,7 +1545,10 @@ section {
   border-radius: 999px;
   text-decoration: none;
   color: var(--muted);
-  transition: all 0.2s;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
 }
 .contact-link:hover {
   border-color: var(--highlight);
@@ -1280,9 +1567,18 @@ footer {
   justify-content: space-between;
   align-items: center;
 }
-footer span {
+footer span,
+footer a {
   font-size: 12px;
   color: var(--muted);
+}
+footer a {
+  margin: -4px 0;
+  padding: 4px 0;
+  text-underline-offset: 3px;
+}
+footer a:hover {
+  color: var(--highlight);
 }
 
 /* ================================================================
@@ -1305,7 +1601,7 @@ footer span {
   transform: none;
 }
 
-/* Touch screens: no scroll reveal. iOS browsers (Chrome included —
+/* Touch screens: no scroll reveal. iOS browsers (Chrome included,
    they're all WebKit) hold back JS timers during momentum scrolling,
    so content stayed blank until the scroll came to a stop. */
 @media (hover: none) {
@@ -1316,7 +1612,7 @@ footer span {
   }
 }
 
-/* Reduced motion — for visitors who've asked their device for less motion:
+/* Reduced motion: for visitors who've asked their device for less motion:
    no entrance animations, chevron bounce, hover lift or smooth scrolling.
    Elements that start at opacity:0 are forced visible. */
 @media (prefers-reduced-motion: reduce) {
@@ -1344,7 +1640,7 @@ footer span {
   }
 }
 
-/* Page-leave loading bar — js/main.js adds .is-leaving to <html> the
+/* Page-leave loading bar: js/main.js adds .is-leaving to <html> the
    moment a link to another page is tapped. Grows fast, then crawls,
    so it always looks like it's moving until the next page paints. */
 .page-loading {
@@ -1353,7 +1649,9 @@ footer span {
   left: 0;
   z-index: 1000;
   height: 2px;
-  width: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
   background: var(--text);
   pointer-events: none;
   opacity: 0;
@@ -1364,31 +1662,31 @@ footer span {
 }
 @keyframes pageLoading {
   from {
-    width: 0;
+    transform: scaleX(0);
   }
   to {
-    width: 92%;
+    transform: scaleX(0.92);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .is-leaving .page-loading {
     animation: none;
-    width: 100%;
+    transform: none;
   }
 }
 
 /* ================================================================
-   13. RESPONSIVE — MOBILE  (max-width: 768px)
+   13. RESPONSIVE: MOBILE  (max-width: 768px)
    Everything below 768px width gets these overrides.
 ================================================================ */
 @media (max-width: 768px) {
   /* Nav */
-  nav {
+  #nav {
     padding: 16px 20px;
   }
   .nav-links {
     display: none;
-  } /* Hidden — hamburger takes over */
+  } /* Hidden: hamburger takes over */
   .hamburger {
     display: flex;
   } /* Show hamburger button          */
@@ -1463,9 +1761,8 @@ footer span {
 
   /* Footer */
   footer {
-    flex-direction: column;
-    gap: 12px;
-    text-align: center;
+    justify-content: center;
+    gap: 20px;
     padding: 24px 20px;
   }
 }

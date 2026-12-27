@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy · Oluwafisayomi Balogun</title>
+    <meta name="description" content="What fisayo.dev stores in your browser and which other services it contacts." />
+    <link rel="canonical" href="https://fisayo.dev/privacy/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Oluwafisayomi Balogun" />
+    <meta property="og:title" content="Privacy · Oluwafisayomi Balogun" />
+    <meta property="og:description" content="What fisayo.dev stores in your browser and which other services it contacts." />
+    <meta property="og:url" content="https://fisayo.dev/privacy/" />
+    <meta property="og:image" content="https://fisayo.dev/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Privacy · Oluwafisayomi Balogun" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- DM Mono is self-hosted (fonts/, @font-face in styles.css), so no
+         other site can delay first paint. Preloading the regular weight
+         lets it arrive with the CSS. -->
+    <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/styles.css" />
+
+    <!-- Set the theme before first paint, so the wrong one never flashes.
+         Reading localStorage throws when a browser blocks site data. -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.add("js");
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- NAVIGATION: the same on every page. Links on desktop, hamburger on mobile. -->
+    <nav id="nav" aria-label="Main">
+      <a class="nav-logo" href="/">~/fisayo</a>
+      <div class="nav-links">
+        <a href="/projects/">/Projects</a>
+        <a href="/#about">/About</a>
+        <a href="/#contact">/Contact</a>
+        <button class="theme-toggle" aria-label="Toggle theme" type="button">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-toggle-label">Theme</span>
+        </button>
+      </div>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/projects/">/Projects</a>
+      <a href="/#about">/About</a>
+      <a href="/#contact">/Contact</a>
+      <button class="theme-toggle" aria-label="Toggle theme" type="button">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-toggle-label">Theme</span>
+      </button>
+    </div>
+
+    <main id="main">
+    <section class="detail">
+      <a href="/" class="page-back">← Home</a>
+      <h1 class="page-heading">Privacy</h1>
+      <p class="page-sub">This site has no analytics, no ads, no cookies and no forms.</p>
+      <div class="detail-body">
+        <h2>Stored in your browser</h2>
+        <p>Your light or dark choice, my last known chess rating, and an hour-old copy of my GitHub activity. They stay on your device, and clearing this site's data removes them.</p>
+
+        <h2>Other services</h2>
+        <p>Your browser contacts these directly, so each one sees your IP address:</p>
+        <ul>
+          <li>GitHub Pages hosts the site and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener">logs visitor IP addresses</a> for security.</li>
+          <li>The homepage asks api.chess.com for my rating and github-contributions-api.jogruber.de for my GitHub activity.</li>
+          <li>The Exchange Rate Telegram Bot page asks open.er-api.com for rates when you pick a currency.</li>
+        </ul>
+      </div>
+    </section>
+    </main>
+
+    <footer>
+      <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
+  </body>
+</html>
