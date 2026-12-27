@@ -3,6 +3,10 @@
     curl -o feed.zip https://lagosferries.com/gtfs.zip
     python3 _tools/build_ferry_data.py feed.zip
 
+.github/workflows/ferry-timetable.yml runs this every week. It refuses to
+replace the current file if the new feed has lost more than a third of its
+jetties, routes or trips. Add --force when a drop that big is real.
+
 Standard library only. Folders that start with an underscore are left off the
 live site by GitHub Pages.
 
@@ -72,7 +76,19 @@ def locate(points, x, y, floor):
     return best[1]
 
 
-def main(path):
+def check_size(counts):
+    """Stop before a broken or half-empty feed replaces a good one."""
+    if not all(counts.values()):
+        sys.exit(f"The feed is missing data: {counts}")
+    if not OUT.exists():
+        return
+    before = json.loads(OUT.read_text())["counts"]
+    fell = {k: f"{before[k]} to {n}" for k, n in counts.items() if n < before[k] * 2 / 3}
+    if fell:
+        sys.exit(f"The feed shrank too much, so the old timetable stays: {fell}. Use --force if this is right.")
+
+
+def main(path, force=False):
     with zipfile.ZipFile(path) as z:
         def read(name):
             return list(csv.DictReader(io.TextIOWrapper(z.open(name), "utf-8-sig")))
@@ -124,12 +140,15 @@ def main(path):
         "trips": out,
         "water": json.loads(WATER.read_text()),
     }
+    if not force:
+        check_size(data["counts"])
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
     print(f"{OUT.name}: {OUT.stat().st_size / 1024:.0f} KB, {data['counts']}, feed {data['version']}")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    args = [a for a in sys.argv[1:] if a != "--force"]
+    if len(args) != 1:
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(args[0], force="--force" in sys.argv)
