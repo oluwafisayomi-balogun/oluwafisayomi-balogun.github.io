@@ -169,12 +169,6 @@
           </div>
         </dl>
 
-        <h2>Hardest parts</h2>
-        <ul>
-          <li>Buffer's refresh tokens work once, and sending one twice cancels the whole connection. The browser and the daily check can both need a new token at the same moment, so each refresh happens under a Postgres row lock and is saved before the lock is released.</li>
-          <li>The links in a post could point anywhere, including at private servers. The fetcher checks every address a link resolves to, refuses private ones, and stops after five redirects or 2 MB.</li>
-        </ul>
-
         <h2>Result</h2>
         <p>Live, and entered in Buffer Commit.</p>
       </div>

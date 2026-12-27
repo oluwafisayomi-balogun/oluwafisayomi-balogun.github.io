@@ -117,13 +117,7 @@
             <div><dt>Hosting</dt><dd>A Docker image on a single Fly.io machine</dd></div>
           </dl>
 
-          <h2>Hardest parts</h2>
-        <ul>
-          <li>The scheduler drops a job that starts more than a second late, so a busy moment could skip the daily message. A one-hour grace period fixed that.</li>
-          <li>One person blocking the bot must not stop everyone else's message. Rates are fetched once, each send is handled on its own, and a failed one is logged and passed over.</li>
-        </ul>
-
-        <h2>Result</h2>
+          <h2>Result</h2>
           <p>Live on Fly.io, with rates for 17 base currencies and a daily broadcast to subscribers.</p>
       </div>
     
