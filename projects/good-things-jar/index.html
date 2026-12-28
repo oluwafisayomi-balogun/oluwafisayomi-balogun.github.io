@@ -107,6 +107,30 @@
         </div>
       </dl>
 
+      <section class="jar-try" data-jar aria-labelledby="jar-title">
+        <h2 id="jar-title">Drop a note in</h2>
+        <p>Write a good thing, fold it and drop it in the jar. Nothing you type is saved or sent.</p>
+        <div class="jar-stage">
+          <div class="jar-write">
+            <div class="jar-card">
+              <textarea maxlength="110" rows="6" aria-label="Your note" placeholder="Something good that happened">I saw my friends today, life is worth living</textarea>
+            </div>
+            <button type="button" class="btn btn-ghost">Fold it and drop it in</button>
+          </div>
+          <svg class="jar-drawing" viewBox="30 4 260 304" aria-hidden="true">
+            <g class="jar-body">
+              <path class="jar-glass" d="M100 64V92C100 114 48 112 48 142V276Q48 300 72 300H248Q272 300 272 276V142C272 112 220 114 220 92V64Z"/>
+              <g class="jar-notes"></g>
+              <path class="jar-line" d="M100 64V92C100 114 48 112 48 142V276Q48 300 72 300H248Q272 300 272 276V142C272 112 220 114 220 92V64Z"/>
+              <path class="jar-ribbon" d="M99 90Q160 100 221 90"/>
+              <rect class="jar-lid" x="92" y="38" width="136" height="26"/>
+            </g>
+            <path class="jar-line" d="M30 301H290"/>
+          </svg>
+        </div>
+        <p class="detail-note" data-jar-status role="status"></p>
+      </section>
+
       <div class="detail-body reveal">
         <h2>Problem</h2>
         <p>
@@ -166,8 +190,8 @@
           <div>
             <dt>Data</dt>
             <dd>
-              A dlt, DuckDB and dbt pipeline for weekly writers and retention, tested
-              on sample data. It never reads note text
+              A dlt, DuckDB and dbt pipeline turns app events into weekly writers and
+              retention, without ever reading a note
             </dd>
           </div>
         </dl>
@@ -191,5 +215,6 @@
 
     <!-- At the end of <body>, so the HTML exists before the scripts run. -->
     <script src="/js/main.js"></script>
+    <script src="/js/jar.js"></script>
   </body>
 </html>
