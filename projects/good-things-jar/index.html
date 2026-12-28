@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Baseline · Oluwafisayomi Balogun</title>
-    <meta name="description" content="A personal finance tool for smarter investing in the Nigerian stock market: a price-trend scanner and a private portfolio tracker." />
-    <link rel="canonical" href="https://fisayo.dev/projects/baseline/" />
+    <title>Good Things Jar · Oluwafisayomi Balogun</title>
+    <meta name="description" content="A shared gratitude jar. Friends write down good things, and the notes stay sealed until the day the jar opens." />
+    <link rel="canonical" href="https://fisayo.dev/projects/good-things-jar/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Oluwafisayomi Balogun" />
-    <meta property="og:title" content="Baseline · Oluwafisayomi Balogun" />
-    <meta property="og:description" content="A personal finance tool for smarter investing in the Nigerian stock market: a price-trend scanner and a private portfolio tracker." />
-    <meta property="og:url" content="https://fisayo.dev/projects/baseline/" />
-    <meta property="og:image" content="https://fisayo.dev/og/baseline.png" />
+    <meta property="og:title" content="Good Things Jar · Oluwafisayomi Balogun" />
+    <meta property="og:description" content="A shared gratitude jar. Friends write down good things, and the notes stay sealed until the day the jar opens." />
+    <meta property="og:url" content="https://fisayo.dev/projects/good-things-jar/" />
+    <meta property="og:image" content="https://fisayo.dev/og/good-things-jar.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Baseline · Oluwafisayomi Balogun" />
+    <meta property="og:image:alt" content="Good Things Jar · Oluwafisayomi Balogun" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -74,42 +74,112 @@
     <main id="main">
     <section class="detail">
       <a href="/projects/" class="page-back reveal">← Projects</a>
-      <h1 class="page-heading reveal">Baseline <span class="project-tag">In progress</span></h1>
-      <p class="page-sub reveal">A personal finance tool for smarter investing in the Nigerian stock market: a price-trend scanner and a private portfolio tracker.</p>
+      <h1 class="page-heading reveal">Good Things Jar</h1>
+      <p class="page-sub reveal">
+        A shared gratitude jar. Friends write down good things, and the notes
+        stay sealed until the day the jar opens.
+      </p>
 
       <div class="detail-actions reveal">
-        <a href="https://baseline-topaz-zeta.vercel.app/" class="btn btn-ghost" target="_blank" rel="noopener">Open Baseline</a>
-        <a href="https://baseline-topaz-zeta.vercel.app/portfolio/?demo" class="btn btn-ghost" target="_blank" rel="noopener" data-tip="The demo needs no account." aria-label="Try the demo. The demo needs no account.">Try the demo</a>
+        <a
+          href="https://goodthingsjar.fisayo.dev"
+          class="btn btn-ghost"
+          target="_blank"
+          rel="noopener"
+          data-tip="The practice jar on the front page needs no account."
+          aria-label="Open Good Things Jar. The practice jar on the front page needs no account."
+          >Open Good Things Jar</a
+        >
       </div>
 
       <dl class="detail-facts reveal">
-          <div><dt>Role</dt><dd>Solo project</dd></div>
-          <div><dt>Stack</dt><dd>Python, JavaScript, Supabase (Postgres, Auth, row-level security), GitHub Actions, Vercel</dd></div>
+        <div>
+          <dt>Role</dt>
+          <dd>Solo project</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>
+            Python, FastAPI, Supabase (Postgres, Auth, Realtime, row-level
+            security), React, TypeScript, Matter.js, dlt, DuckDB, dbt, Fly.io,
+            Vercel
+          </dd>
+        </div>
       </dl>
 
-
-
       <div class="detail-body reveal">
-          <h2>Problem</h2>
-          <p>My investing in the Nigerian stock market ran on a spreadsheet and manual price checks, and applying my own investing rules to each holding by hand was slow.</p>
+        <h2>Problem</h2>
+        <p>
+          Some people keep a paper jar of good things and read the notes at the
+          end of the year. A paper jar sits in one home, so friends who live
+          apart can't fill one together, and nothing stops anyone from reading
+          the notes early.
+        </p>
 
-          <h2>Solution</h2>
-          <dl class="detail-facts detail-stages">
-            <div><dt>Data</dt><dd>Daily closing prices for 147 NGX-listed stocks and ETFs</dd></div>
-            <div><dt>Pipeline</dt><dd>A Python job on GitHub Actions each day works out daily moves, streaks and 5-day moving-average signals</dd></div>
-            <div><dt>Storage</dt><dd>History files committed to the repo, and Supabase Postgres for the tracker</dd></div>
-            <div><dt>Site</dt><dd>A static site on Vercel showing the scanner</dd></div>
-            <div><dt>Tracker</dt><dd>A private, multi-user portfolio tracker with magic-link sign-in</dd></div>
-            <div><dt>Rules</dt><dd>Investing rules applied to the latest closing prices, flagging what needs attention. You can personalize your own rules</dd></div>
-          </dl>
+        <h2>Solution</h2>
+        <dl class="detail-facts detail-stages">
+          <div>
+            <dt>Writing</dt>
+            <dd>
+              You write a note, and it folds up and drops into the jar. You have
+              10 minutes to take it back before it is sealed, even from you
+            </dd>
+          </div>
+          <div>
+            <dt>Sharing</dt>
+            <dd>
+              Friends join through an invite link, up to 3 people in a jar.
+              Their notes drop in live on your screen, and each person has their
+              own paper colour
+            </dd>
+          </div>
+          <div>
+            <dt>Rhythm</dt>
+            <dd>
+              Each person writes every week, 2 weeks, month or 3 months, with an
+              email reminder on the day they pick. A jar opens at the end of
+              March, June, September or December
+            </dd>
+          </div>
+          <div>
+            <dt>Sealing</dt>
+            <dd>
+              A FastAPI service encrypts each note with AES-GCM before it reaches
+              the database, and won't return the text until the opening date
+            </dd>
+          </div>
+          <div>
+            <dt>Access</dt>
+            <dd>
+              The web app reads jars from Postgres under row-level security.
+              Every change to a jar or a note goes through the API, which
+              enforces the rules
+            </dd>
+          </div>
+          <div>
+            <dt>Physics</dt>
+            <dd>
+              Matter.js runs the fall. The spot where a note lands is saved once,
+              so every device draws the same jar
+            </dd>
+          </div>
+          <div>
+            <dt>Data</dt>
+            <dd>
+              A dlt, DuckDB and dbt pipeline for weekly writers and retention, tested
+              on sample data. It never reads note text
+            </dd>
+          </div>
+        </dl>
 
-          <h2>Result</h2>
-          <p>Live and still in progress: 147 instruments scanned every weekday, plus a private tracker with a demo mode that needs no account.</p>
+        <h2>Result</h2>
+        <p>
+          Live. The first jars open in 2027.
+        </p>
       </div>
-    
+
       <nav class="detail-next" aria-label="More projects">
-        <a href="/projects/baseball-analytics-pipeline/" rel="prev"><span>Previous</span>Baseball Analytics Automation Pipeline</a>
-        <a href="/projects/exchange-rate-telegram-bot/" rel="next"><span>Next</span>Exchange Rate Telegram Bot</a>
+        <a href="/projects/queue-guard/" rel="next"><span>Next</span>Queue Guard</a>
       </nav>
     </section>
     </main>
