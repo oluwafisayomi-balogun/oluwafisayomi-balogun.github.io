@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Good Things Jar · Oluwafisayomi Balogun</title>
+    <meta name="description" content="A shared gratitude jar. Friends write down good things, and the notes stay sealed until the day the jar opens." />
+    <link rel="canonical" href="https://fisayo.dev/projects/good-things-jar/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Oluwafisayomi Balogun" />
+    <meta property="og:title" content="Good Things Jar · Oluwafisayomi Balogun" />
+    <meta property="og:description" content="A shared gratitude jar. Friends write down good things, and the notes stay sealed until the day the jar opens." />
+    <meta property="og:url" content="https://fisayo.dev/projects/good-things-jar/" />
+    <meta property="og:image" content="https://fisayo.dev/og/good-things-jar.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Good Things Jar · Oluwafisayomi Balogun" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- DM Mono is self-hosted (fonts/, @font-face in styles.css), so no
+         other site can delay first paint. Preloading the regular weight
+         lets it arrive with the CSS. -->
+    <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/styles.css" />
+
+    <!-- Set the theme before first paint, so the wrong one never flashes.
+         Reading localStorage throws when a browser blocks site data. -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.add("js");
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- NAVIGATION: the same on every page. Links on desktop, hamburger on mobile. -->
+    <nav id="nav" aria-label="Main">
+      <a class="nav-logo" href="/">~/fisayo</a>
+      <div class="nav-links">
+        <a href="/projects/" aria-current="page">/Projects</a>
+        <a href="/#about">/About</a>
+        <a href="/#contact">/Contact</a>
+        <button class="theme-toggle" aria-label="Toggle theme" type="button">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-toggle-label">Theme</span>
+        </button>
+      </div>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/projects/" aria-current="page">/Projects</a>
+      <a href="/#about">/About</a>
+      <a href="/#contact">/Contact</a>
+      <button class="theme-toggle" aria-label="Toggle theme" type="button">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-toggle-label">Theme</span>
+      </button>
+    </div>
+
+    <main id="main">
+    <section class="detail">
+      <a href="/projects/" class="page-back reveal">← Projects</a>
+      <h1 class="page-heading reveal">Good Things Jar</h1>
+      <p class="page-sub reveal">
+        A shared gratitude jar. Friends write down good things, and the notes
+        stay sealed until the day the jar opens.
+      </p>
+
+      <div class="detail-actions reveal">
+        <a
+          href="https://goodthingsjar.fisayo.dev"
+          class="btn btn-ghost"
+          target="_blank"
+          rel="noopener"
+          data-tip="The practice jar on the front page needs no account."
+          aria-label="Open Good Things Jar. The practice jar on the front page needs no account."
+          >Open Good Things Jar</a
+        >
+      </div>
+
+      <dl class="detail-facts reveal">
+        <div>
+          <dt>Role</dt>
+          <dd>Solo project</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>
+            Python, FastAPI, Supabase (Postgres, Auth, Realtime, row-level
+            security), React, TypeScript, Matter.js, dlt, DuckDB, dbt, Fly.io,
+            Vercel
+          </dd>
+        </div>
+      </dl>
+
+      <section class="jar-try" data-jar aria-labelledby="jar-title">
+        <h2 id="jar-title">Drop a note in</h2>
+        <p>Write a good thing, fold it and drop it in the jar. Nothing you type is saved or sent.</p>
+        <div class="jar-stage">
+          <div class="jar-write">
+            <div class="jar-card">
+              <textarea maxlength="110" rows="6" aria-label="Your note" placeholder="Something good that happened">I saw my friends today, life is worth living</textarea>
+            </div>
+            <button type="button" class="btn btn-ghost">Fold it and drop it in</button>
+          </div>
+          <svg class="jar-drawing" viewBox="30 4 260 304" aria-hidden="true">
+            <g class="jar-body">
+              <path class="jar-glass" d="M100 64V92C100 114 48 112 48 142V276Q48 300 72 300H248Q272 300 272 276V142C272 112 220 114 220 92V64Z"/>
+              <g class="jar-notes"></g>
+              <path class="jar-line" d="M100 64V92C100 114 48 112 48 142V276Q48 300 72 300H248Q272 300 272 276V142C272 112 220 114 220 92V64Z"/>
+              <path class="jar-ribbon" d="M99 90Q160 100 221 90"/>
+              <rect class="jar-lid" x="92" y="38" width="136" height="26"/>
+            </g>
+            <path class="jar-line" d="M30 301H290"/>
+          </svg>
+        </div>
+        <p class="detail-note" data-jar-status role="status"></p>
+      </section>
+
+      <div class="detail-body reveal">
+        <h2>Problem</h2>
+        <p>
+          Some people keep a paper jar of good things and read the notes at the
+          end of the year. A paper jar sits in one home, so friends who live
+          apart can't fill one together, and nothing stops anyone from reading
+          the notes early.
+        </p>
+
+        <h2>Solution</h2>
+        <dl class="detail-facts detail-stages">
+          <div>
+            <dt>Writing</dt>
+            <dd>
+              You write a note, and it folds up and drops into the jar. You have
+              10 minutes to take it back before it is sealed, even from you
+            </dd>
+          </div>
+          <div>
+            <dt>Sharing</dt>
+            <dd>
+              Friends join through an invite link, up to 3 people in a jar.
+              Their notes drop in live on your screen, and each person has their
+              own paper colour
+            </dd>
+          </div>
+          <div>
+            <dt>Rhythm</dt>
+            <dd>
+              Each person writes every week, 2 weeks, month or 3 months, with an
+              email reminder on the day they pick. A jar opens at the end of
+              March, June, September or December
+            </dd>
+          </div>
+          <div>
+            <dt>Sealing</dt>
+            <dd>
+              A FastAPI service encrypts each note with AES-GCM before it reaches
+              the database, and won't return the text until the opening date
+            </dd>
+          </div>
+          <div>
+            <dt>Access</dt>
+            <dd>
+              The web app reads jars from Postgres under row-level security.
+              Every change to a jar or a note goes through the API, which
+              enforces the rules
+            </dd>
+          </div>
+          <div>
+            <dt>Physics</dt>
+            <dd>
+              Matter.js runs the fall. The spot where a note lands is saved once,
+              so every device draws the same jar
+            </dd>
+          </div>
+          <div>
+            <dt>Data</dt>
+            <dd>
+              A dlt, DuckDB and dbt pipeline turns app events into weekly writers and
+              retention, without ever reading a note
+            </dd>
+          </div>
+        </dl>
+
+        <h2>Result</h2>
+        <p>
+          Live. The first jars open in 2027.
+        </p>
+      </div>
+
+      <nav class="detail-next" aria-label="More projects">
+        <a href="/projects/lagos-ferry-map/" rel="next"><span>Next</span>Lagos Ferry Map</a>
+      </nav>
+    </section>
+    </main>
+
+    <footer>
+      <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js"></script>
+    <script src="/js/jar.js"></script>
+  </body>
+</html>
