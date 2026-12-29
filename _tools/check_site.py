@@ -10,6 +10,7 @@ Checks that:
   - links that open a new tab have rel="noopener"
   - the homepage's featured projects match the top of /projects/
   - every project with a page is in the sitemap
+  - CSS and JS links carry the current version (_tools/version_assets.py)
   - no em dashes
 """
 import re
@@ -17,6 +18,9 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+sys.dont_write_bytecode = True  # no __pycache__ folder in the repo
+from version_assets import versioned
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://fisayo.dev"
@@ -105,6 +109,9 @@ def main():
         for a in page.all("a", target="_blank"):
             if "noopener" not in (a.get("rel") or ""):
                 bad(f'new tab without rel="noopener": {a.get("href")}')
+        html = page.path.read_text()
+        if versioned(html) != html:
+            bad("CSS or JS version out of date, run python3 _tools/version_assets.py")
         if len(page.all("h1")) != 1:
             bad(f"{len(page.all('h1'))} h1 headings, expected 1")
         if not page.title.strip():
