@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Releases · Oluwafisayomi Balogun</title>
+    <meta name="description" content="What changed in Oluwafisayomi Balogun's personal projects, newest first." />
+    <link rel="canonical" href="https://fisayo.dev/releases/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Oluwafisayomi Balogun" />
+    <meta property="og:title" content="Releases · Oluwafisayomi Balogun" />
+    <meta property="og:description" content="What changed in Oluwafisayomi Balogun's personal projects, newest first." />
+    <meta property="og:url" content="https://fisayo.dev/releases/" />
+    <meta property="og:image" content="https://fisayo.dev/og/releases.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Releases · Oluwafisayomi Balogun" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- DM Mono is self-hosted (fonts/, @font-face in styles.css), so no
+         other site can delay first paint. Preloading the regular weight
+         lets it arrive with the CSS. -->
+    <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/styles.css?v=a77b5bb8" />
+
+    <!-- Set the theme before first paint, so the wrong one never flashes.
+         Reading localStorage throws when a browser blocks site data. -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.add("js");
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- NAVIGATION: the same on every page. Links on desktop, hamburger on mobile. -->
+    <nav id="nav" aria-label="Main">
+      <a class="nav-logo" href="/">~/fisayo</a>
+      <div class="nav-links">
+        <a href="/projects/">/Projects</a>
+        <a href="/releases/" aria-current="page">/Releases</a>
+        <a href="/#about">/About</a>
+        <a href="/#contact">/Contact</a>
+        <button class="theme-toggle" aria-label="Toggle theme" type="button">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-toggle-label">Theme</span>
+        </button>
+      </div>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/projects/">/Projects</a>
+      <a href="/releases/" aria-current="page">/Releases</a>
+      <a href="/#about">/About</a>
+      <a href="/#contact">/Contact</a>
+      <button class="theme-toggle" aria-label="Toggle theme" type="button">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-toggle-label">Theme</span>
+      </button>
+    </div>
+
+    <main id="main">
+    <section>
+      <a href="/" class="page-back reveal">← Home</a>
+      <h1 class="page-heading reveal">Releases</h1>
+      <p class="page-sub reveal">What changed in my personal projects.</p>
+
+      <div class="release-list">
+        <article class="release reveal" id="good-things-jar-2026-12-31">
+          <p class="release-date"><time datetime="2026-12-31">31 Dec 2026</time><span>v1.1</span></p>
+          <div>
+            <h2>A smoother opening day</h2>
+            <p class="release-product"><a href="/projects/good-things-jar/">Good Things Jar</a></p>
+            <ul>
+            <li>A jar opens with one tap, and you can start the next one after reading</li>
+            <li>Swipe to turn from one note to the next</li>
+            <li>See when a jar was opened</li>
+            <li>Plain messages when a page breaks or sign-in fails</li>
+            </ul>
+            <a class="release-open" href="https://goodthingsjar.fisayo.dev" target="_blank" rel="noopener">Open Good Things Jar</a>
+          </div>
+        </article>
+
+        <article class="release reveal" id="queue-guard-2026-12-29">
+          <p class="release-date"><time datetime="2026-12-29">29 Dec 2026</time><span>v1.0.1</span></p>
+          <div>
+            <h2>Safer scanning of long pages and posts</h2>
+            <p class="release-product"><a href="/projects/queue-guard/">Queue Guard</a></p>
+            <ul>
+            <li>Long post text is read quickly and cleaned before it is saved</li>
+            <li>Pages that stall no longer hold up a scan</li>
+            <li>Limits on how much one person can request</li>
+            </ul>
+            <a class="release-open" href="https://queue-guard.vercel.app" target="_blank" rel="noopener">Open Queue Guard</a>
+          </div>
+        </article>
+
+        <article class="release reveal" id="good-things-jar-2026-12-28">
+          <p class="release-date"><time datetime="2026-12-28">28 Dec 2026</time><span>v1.0</span></p>
+          <div>
+            <h2>Write at your own pace</h2>
+            <p class="release-product"><a href="/projects/good-things-jar/">Good Things Jar</a></p>
+            <ul>
+            <li>Write every week, 2 weeks, month or 3 months, with reminders to match</li>
+            <li>Pick one of four opening days</li>
+            <li>Add your reminder to your own calendar</li>
+            <li>Leave a shared jar and get your notes by email</li>
+            </ul>
+            <a class="release-open" href="https://goodthingsjar.fisayo.dev" target="_blank" rel="noopener">Open Good Things Jar</a>
+          </div>
+        </article>
+
+        <article class="release reveal" id="queue-guard-2026-11-08">
+          <p class="release-date"><time datetime="2026-11-08">8 Nov 2026</time><span>v1.0</span></p>
+          <div>
+            <h2>Queue Guard is live</h2>
+            <p class="release-product"><a href="/projects/queue-guard/">Queue Guard</a></p>
+            <ul>
+            <li>Flags sold-out products, moved events and dead links in scheduled Buffer posts</li>
+            <li>Shows each fix before it goes back into Buffer</li>
+            <li>Optional daily check while you are away</li>
+            </ul>
+            <a class="release-open" href="https://queue-guard.vercel.app" target="_blank" rel="noopener">Open Queue Guard</a>
+          </div>
+        </article>
+
+        <article class="release reveal" id="exchange-rate-telegram-bot-2026-09-30">
+          <p class="release-date"><time datetime="2026-09-30">30 Sep 2026</time><span>v1.1</span></p>
+          <div>
+            <h2>A new host and a steadier daily message</h2>
+            <p class="release-product"><a href="/projects/exchange-rate-telegram-bot/">Exchange Rate Telegram Bot</a></p>
+            <ul>
+              <li>The bot moved to a new hosting platform</li>
+              <li>The daily rate message still goes out when the job starts a little late</li>
+            </ul>
+            <a class="release-open" href="https://t.me/RateFetchBot" target="_blank" rel="noopener">Open the bot</a>
+          </div>
+        </article>
+
+        <article class="release reveal" id="exchange-rate-telegram-bot-2026-07-21">
+          <p class="release-date"><time datetime="2026-07-21">21 Jul 2026</time><span>v1.0</span></p>
+          <div>
+            <h2>The first version of the bot</h2>
+            <p class="release-product"><a href="/projects/exchange-rate-telegram-bot/">Exchange Rate Telegram Bot</a></p>
+            <ul>
+              <li>Current exchange rates in Telegram</li>
+              <li>Subscribe to get a daily rate message</li>
+            </ul>
+            <a class="release-open" href="https://t.me/RateFetchBot" target="_blank" rel="noopener">Open the bot</a>
+          </div>
+        </article>
+
+        <article class="release reveal" id="bc-fun-bet-automation-2025-09-25">
+          <p class="release-date"><time datetime="2025-09-25">25 Sep 2025</time><span>v1.0</span></p>
+          <div>
+            <h2>Single and combo bets from one function</h2>
+            <p class="release-product"><a href="/projects/bc-fun-bet-automation/">bc.fun Sports Bet Automation</a></p>
+            <ul>
+              <li>Places bets through the site's web API</li>
+              <li>Handles single bets and combo bets</li>
+            </ul>
+            <a class="release-open" href="https://github.com/oluwafisayomi-balogun/bet-placer-bc-fun" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    </main>
+
+    <footer>
+      <span>© <span class="footer-year">2026</span> Oluwafisayomi Balogun</span>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+
+    <!-- At the end of <body>, so the HTML exists before the scripts run. -->
+    <script src="/js/main.js?v=1b3f1775"></script>
+  </body>
+</html>

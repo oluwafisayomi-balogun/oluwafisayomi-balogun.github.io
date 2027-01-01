@@ -1908,3 +1908,28 @@ footer a:hover {
     padding: 24px 20px;
   }
 }
+
+/* Releases: date in the left column, what changed on the right */
+.release {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0 2rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+}
+.release-date { color: var(--muted); font-size: 0.85rem; padding-top: 0.25rem; }
+.release h2 { font-size: 1.25rem; font-weight: 400; line-height: 1.4; text-wrap: pretty; }
+.release-product { font-size: 0.85rem; margin: 0.25rem 0 1rem; }
+.release ul { padding-left: 1.1rem; margin-bottom: 1rem; line-height: 1.7; }
+.release li { text-wrap: pretty; }
+.release a { color: var(--text); text-underline-offset: 3px; }
+.release-product a { color: var(--muted); }
+.release-open { font-size: 0.85rem; }
+
+@media (max-width: 641px) {
+  .release { grid-template-columns: 1fr; gap: 0.5rem; padding: 2rem 0; }
+}
+.release-date span { display: block; }
+@media (max-width: 641px) {
+  .release-date span { display: inline; margin-left: 1rem; }
+}
