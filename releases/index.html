@@ -23,7 +23,7 @@
          other site can delay first paint. Preloading the regular weight
          lets it arrive with the CSS. -->
     <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/styles.css?v=8a0fffec" />
+    <link rel="stylesheet" href="/css/styles.css?v=7a156f7e" />
 
     <!-- Set the theme before first paint, so the wrong one never flashes.
          Reading localStorage throws when a browser blocks site data. -->
@@ -88,7 +88,7 @@
 
       <!-- =============================================
         EVERY RELEASE, newest first. To add one, copy a <details> block to
-        the top, give it a new id, and move "open" to it. Then run
+        the top and give it a new id. Then run
         python3 _tools/latest_release.py to update the project's own page.
       ============================================= -->
       <div class="release-list">
@@ -117,7 +117,7 @@
           </div>
         </details>
 
-        <details class="release" id="queue-guard-2026-12-29" data-project="queue-guard">
+        <details class="release" id="queue-guard-2026-12-29" data-project="queue-guard" open>
           <summary>
             <time datetime="2026-12-29">29 Dec 2026</time>
             <span class="release-version">v1.0.1</span>
@@ -141,7 +141,7 @@
           </div>
         </details>
 
-        <details class="release" id="good-things-jar-2026-12-28" data-project="good-things-jar">
+        <details class="release" id="good-things-jar-2026-12-28" data-project="good-things-jar" open>
           <summary>
             <time datetime="2026-12-28">28 Dec 2026</time>
             <span class="release-version">v1.0</span>
@@ -163,7 +163,7 @@
           </div>
         </details>
 
-        <details class="release" id="queue-guard-2026-11-08" data-project="queue-guard">
+        <details class="release" id="queue-guard-2026-11-08" data-project="queue-guard" open>
           <summary>
             <time datetime="2026-11-08">8 Nov 2026</time>
             <span class="release-version">v1.0</span>
@@ -184,7 +184,7 @@
           </div>
         </details>
 
-        <details class="release" id="exchange-rate-telegram-bot-2026-09-30" data-project="exchange-rate-telegram-bot">
+        <details class="release" id="exchange-rate-telegram-bot-2026-09-30" data-project="exchange-rate-telegram-bot" open>
           <summary>
             <time datetime="2026-09-30">30 Sep 2026</time>
             <span class="release-version">v1.1</span>
@@ -207,7 +207,7 @@
           </div>
         </details>
 
-        <details class="release" id="exchange-rate-telegram-bot-2026-07-21" data-project="exchange-rate-telegram-bot">
+        <details class="release" id="exchange-rate-telegram-bot-2026-07-21" data-project="exchange-rate-telegram-bot" open>
           <summary>
             <time datetime="2026-07-21">21 Jul 2026</time>
             <span class="release-version">v1.0</span>
@@ -237,6 +237,6 @@
 
     <!-- At the end of <body>, so the HTML exists before the scripts run. -->
     <script src="/js/main.js?v=1b3f1775"></script>
-    <script src="/js/releases.js?v=d554d074"></script>
+    <script src="/js/releases.js?v=e8d004ff"></script>
   </body>
 </html>
