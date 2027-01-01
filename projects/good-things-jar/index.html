@@ -23,7 +23,7 @@
          other site can delay first paint. Preloading the regular weight
          lets it arrive with the CSS. -->
     <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/styles.css?v=a77b5bb8" />
+    <link rel="stylesheet" href="/css/styles.css?v=8a0fffec" />
 
     <!-- Set the theme before first paint, so the wrong one never flashes.
          Reading localStorage throws when a browser blocks site data. -->
@@ -204,6 +204,34 @@
           Live. The first jars open in 2027.
         </p>
       </div>
+
+      <!-- latest-release:start -->
+      <section class="release-latest" aria-labelledby="latest-release">
+        <h2 id="latest-release">Latest release</h2>
+        <div class="release">
+          <div class="release-head">
+            <time datetime="2026-12-31">31 Dec 2026</time>
+            <span class="release-version">v1.1</span>
+            <h3>A smoother opening day</h3>
+          </div>
+          <div class="release-body">
+            <dl class="release-changes">
+              <div>
+                <dt>New</dt>
+                <dd>Swipe to turn from one note to the next</dd>
+                <dd>See when a jar was opened</dd>
+              </div>
+              <div>
+                <dt>Better</dt>
+                <dd>A jar opens with one tap, and you can start the next one after reading</dd>
+                <dd>Plain messages when a page breaks or sign-in fails</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <a class="release-all" href="/releases/?project=good-things-jar">See all Good Things Jar releases</a>
+      </section>
+      <!-- latest-release:end -->
 
       <nav class="detail-next" aria-label="More projects">
         <a href="/projects/lagos-ferry-map/" rel="next"><span>Next</span>Lagos Ferry Map</a>

@@ -23,7 +23,7 @@
          other site can delay first paint. Preloading the regular weight
          lets it arrive with the CSS. -->
     <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/styles.css?v=a77b5bb8" />
+    <link rel="stylesheet" href="/css/styles.css?v=8a0fffec" />
 
     <!-- Set the theme before first paint, so the wrong one never flashes.
          Reading localStorage throws when a browser blocks site data. -->
@@ -79,90 +79,156 @@
       <h1 class="page-heading reveal">Releases</h1>
       <p class="page-sub reveal">What changed in my personal projects.</p>
 
+      <div class="release-filter chips" role="group" aria-label="Show releases for">
+        <button type="button" class="chip" data-show="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-show="good-things-jar" aria-pressed="false">Good Things Jar</button>
+        <button type="button" class="chip" data-show="queue-guard" aria-pressed="false">Queue Guard</button>
+        <button type="button" class="chip" data-show="exchange-rate-telegram-bot" aria-pressed="false">Exchange Rate Telegram Bot</button>
+      </div>
+
+      <!-- =============================================
+        EVERY RELEASE, newest first. To add one, copy a <details> block to
+        the top, give it a new id, and move "open" to it. Then run
+        python3 _tools/latest_release.py to update the project's own page.
+      ============================================= -->
       <div class="release-list">
-        <article class="release reveal" id="good-things-jar-2026-12-31">
-          <p class="release-date"><time datetime="2026-12-31">31 Dec 2026</time><span>v1.1</span></p>
-          <div>
+        <details class="release" id="good-things-jar-2026-12-31" data-project="good-things-jar" open>
+          <summary>
+            <time datetime="2026-12-31">31 Dec 2026</time>
+            <span class="release-version">v1.1</span>
             <h2>A smoother opening day</h2>
-            <p class="release-product"><a href="/projects/good-things-jar/">Good Things Jar</a></p>
-            <ul>
-            <li>A jar opens with one tap, and you can start the next one after reading</li>
-            <li>Swipe to turn from one note to the next</li>
-            <li>See when a jar was opened</li>
-            <li>Plain messages when a page breaks or sign-in fails</li>
-            </ul>
-            <a class="release-open" href="https://goodthingsjar.fisayo.dev" target="_blank" rel="noopener">Open Good Things Jar</a>
+            <span class="release-product">Good Things Jar</span>
+            <span class="release-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="release-body">
+            <dl class="release-changes">
+              <div>
+                <dt>New</dt>
+                <dd>Swipe to turn from one note to the next</dd>
+                <dd>See when a jar was opened</dd>
+              </div>
+              <div>
+                <dt>Better</dt>
+                <dd>A jar opens with one tap, and you can start the next one after reading</dd>
+                <dd>Plain messages when a page breaks or sign-in fails</dd>
+              </div>
+            </dl>
+            <a href="https://goodthingsjar.fisayo.dev" target="_blank" rel="noopener">Open Good Things Jar</a>
           </div>
-        </article>
+        </details>
 
-        <article class="release reveal" id="queue-guard-2026-12-29">
-          <p class="release-date"><time datetime="2026-12-29">29 Dec 2026</time><span>v1.0.1</span></p>
-          <div>
+        <details class="release" id="queue-guard-2026-12-29" data-project="queue-guard">
+          <summary>
+            <time datetime="2026-12-29">29 Dec 2026</time>
+            <span class="release-version">v1.0.1</span>
             <h2>Safer scanning of long pages and posts</h2>
-            <p class="release-product"><a href="/projects/queue-guard/">Queue Guard</a></p>
-            <ul>
-            <li>Long post text is read quickly and cleaned before it is saved</li>
-            <li>Pages that stall no longer hold up a scan</li>
-            <li>Limits on how much one person can request</li>
-            </ul>
-            <a class="release-open" href="https://queue-guard.vercel.app" target="_blank" rel="noopener">Open Queue Guard</a>
+            <span class="release-product">Queue Guard</span>
+            <span class="release-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="release-body">
+            <dl class="release-changes">
+              <div>
+                <dt>New</dt>
+                <dd>Limits on how much one person can request</dd>
+              </div>
+              <div>
+                <dt>Better</dt>
+                <dd>Long post text is read quickly and cleaned before it is saved</dd>
+              </div>
+              <div>
+                <dt>Fixed</dt>
+                <dd>Pages that stall no longer hold up a scan</dd>
+              </div>
+            </dl>
+            <a href="https://queue-guard.vercel.app" target="_blank" rel="noopener">Open Queue Guard</a>
           </div>
-        </article>
+        </details>
 
-        <article class="release reveal" id="good-things-jar-2026-12-28">
-          <p class="release-date"><time datetime="2026-12-28">28 Dec 2026</time><span>v1.0</span></p>
-          <div>
+        <details class="release" id="good-things-jar-2026-12-28" data-project="good-things-jar">
+          <summary>
+            <time datetime="2026-12-28">28 Dec 2026</time>
+            <span class="release-version">v1.0</span>
             <h2>Write at your own pace</h2>
-            <p class="release-product"><a href="/projects/good-things-jar/">Good Things Jar</a></p>
-            <ul>
-            <li>Write every week, 2 weeks, month or 3 months, with reminders to match</li>
-            <li>Pick one of four opening days</li>
-            <li>Add your reminder to your own calendar</li>
-            <li>Leave a shared jar and get your notes by email</li>
-            </ul>
-            <a class="release-open" href="https://goodthingsjar.fisayo.dev" target="_blank" rel="noopener">Open Good Things Jar</a>
+            <span class="release-product">Good Things Jar</span>
+            <span class="release-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="release-body">
+            <dl class="release-changes">
+              <div>
+                <dt>New</dt>
+                <dd>Write every week, 2 weeks, month or 3 months, with reminders to match</dd>
+                <dd>Pick one of four opening days</dd>
+                <dd>Add your reminder to your own calendar</dd>
+                <dd>Leave a shared jar and get your notes by email</dd>
+              </div>
+            </dl>
+            <a href="https://goodthingsjar.fisayo.dev" target="_blank" rel="noopener">Open Good Things Jar</a>
           </div>
-        </article>
+        </details>
 
-        <article class="release reveal" id="queue-guard-2026-11-08">
-          <p class="release-date"><time datetime="2026-11-08">8 Nov 2026</time><span>v1.0</span></p>
-          <div>
+        <details class="release" id="queue-guard-2026-11-08" data-project="queue-guard">
+          <summary>
+            <time datetime="2026-11-08">8 Nov 2026</time>
+            <span class="release-version">v1.0</span>
             <h2>Queue Guard is live</h2>
-            <p class="release-product"><a href="/projects/queue-guard/">Queue Guard</a></p>
-            <ul>
-            <li>Flags sold-out products, moved events and dead links in scheduled Buffer posts</li>
-            <li>Shows each fix before it goes back into Buffer</li>
-            <li>Optional daily check while you are away</li>
-            </ul>
-            <a class="release-open" href="https://queue-guard.vercel.app" target="_blank" rel="noopener">Open Queue Guard</a>
+            <span class="release-product">Queue Guard</span>
+            <span class="release-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="release-body">
+            <dl class="release-changes">
+              <div>
+                <dt>New</dt>
+                <dd>Flags sold-out products, moved events and dead links in scheduled Buffer posts</dd>
+                <dd>Shows each fix before it goes back into Buffer</dd>
+                <dd>Optional daily check while you are away</dd>
+              </div>
+            </dl>
+            <a href="https://queue-guard.vercel.app" target="_blank" rel="noopener">Open Queue Guard</a>
           </div>
-        </article>
+        </details>
 
-        <article class="release reveal" id="exchange-rate-telegram-bot-2026-09-30">
-          <p class="release-date"><time datetime="2026-09-30">30 Sep 2026</time><span>v1.1</span></p>
-          <div>
+        <details class="release" id="exchange-rate-telegram-bot-2026-09-30" data-project="exchange-rate-telegram-bot">
+          <summary>
+            <time datetime="2026-09-30">30 Sep 2026</time>
+            <span class="release-version">v1.1</span>
             <h2>A new host and a steadier daily message</h2>
-            <p class="release-product"><a href="/projects/exchange-rate-telegram-bot/">Exchange Rate Telegram Bot</a></p>
-            <ul>
-              <li>The bot moved to a new hosting platform</li>
-              <li>The daily rate message still goes out when the job starts a little late</li>
-            </ul>
-            <a class="release-open" href="https://t.me/RateFetchBot" target="_blank" rel="noopener">Open the bot</a>
+            <span class="release-product">Exchange Rate Telegram Bot</span>
+            <span class="release-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="release-body">
+            <dl class="release-changes">
+              <div>
+                <dt>Better</dt>
+                <dd>The bot moved to a new hosting platform</dd>
+              </div>
+              <div>
+                <dt>Fixed</dt>
+                <dd>The daily rate message still goes out when the job starts a little late</dd>
+              </div>
+            </dl>
+            <a href="https://t.me/RateFetchBot" target="_blank" rel="noopener">Open the bot</a>
           </div>
-        </article>
+        </details>
 
-        <article class="release reveal" id="exchange-rate-telegram-bot-2026-07-21">
-          <p class="release-date"><time datetime="2026-07-21">21 Jul 2026</time><span>v1.0</span></p>
-          <div>
+        <details class="release" id="exchange-rate-telegram-bot-2026-07-21" data-project="exchange-rate-telegram-bot">
+          <summary>
+            <time datetime="2026-07-21">21 Jul 2026</time>
+            <span class="release-version">v1.0</span>
             <h2>The first version of the bot</h2>
-            <p class="release-product"><a href="/projects/exchange-rate-telegram-bot/">Exchange Rate Telegram Bot</a></p>
-            <ul>
-              <li>Current exchange rates in Telegram</li>
-              <li>Subscribe to get a daily rate message</li>
-            </ul>
-            <a class="release-open" href="https://t.me/RateFetchBot" target="_blank" rel="noopener">Open the bot</a>
+            <span class="release-product">Exchange Rate Telegram Bot</span>
+            <span class="release-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="release-body">
+            <dl class="release-changes">
+              <div>
+                <dt>New</dt>
+                <dd>Current exchange rates in Telegram</dd>
+                <dd>Subscribe to get a daily rate message</dd>
+              </div>
+            </dl>
+            <a href="https://t.me/RateFetchBot" target="_blank" rel="noopener">Open the bot</a>
           </div>
-        </article>
+        </details>
       </div>
     </section>
     </main>
@@ -174,5 +240,6 @@
 
     <!-- At the end of <body>, so the HTML exists before the scripts run. -->
     <script src="/js/main.js?v=1b3f1775"></script>
+    <script src="/js/releases.js?v=d554d074"></script>
   </body>
 </html>
