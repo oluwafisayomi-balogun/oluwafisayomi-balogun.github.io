@@ -40,7 +40,7 @@ b {{ font-weight: 400; font-size: 84px; letter-spacing: -0.06em; }}
 
 
 def cards():
-    for page in [ROOT / "index.html", *sorted(ROOT.glob("projects/**/index.html"))]:
+    for page in [ROOT / "index.html", ROOT / "releases/index.html", *sorted(ROOT.glob("projects/**/index.html"))]:
         text = page.read_text()
         name = re.search(r'og:image" content="https://fisayo\.dev/og/([\w-]+)\.png"', text)
         if not name:

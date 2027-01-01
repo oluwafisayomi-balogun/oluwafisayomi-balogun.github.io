@@ -23,7 +23,7 @@
          other site can delay first paint. Preloading the regular weight
          lets it arrive with the CSS. -->
     <link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/styles.css?v=174047db" />
+    <link rel="stylesheet" href="/css/styles.css?v=dee7d8b3" />
 
     <!-- Set the theme before first paint, so the wrong one never flashes.
          Reading localStorage throws when a browser blocks site data. -->
@@ -46,6 +46,7 @@
       <a class="nav-logo" href="/">~/fisayo</a>
       <div class="nav-links">
         <a href="/projects/" aria-current="page">/Projects</a>
+        <a href="/releases/">/Releases</a>
         <a href="/#about">/About</a>
         <a href="/#contact">/Contact</a>
         <button class="theme-toggle" aria-label="Toggle theme" type="button">
@@ -62,6 +63,7 @@
     </nav>
     <div class="mobile-menu" id="mobileMenu">
       <a href="/projects/" aria-current="page">/Projects</a>
+      <a href="/releases/">/Releases</a>
       <a href="/#about">/About</a>
       <a href="/#contact">/Contact</a>
       <button class="theme-toggle" aria-label="Toggle theme" type="button">
@@ -120,7 +122,33 @@
           <h2>Result</h2>
           <p>Live on Fly.io, with rates for 17 base currencies and a daily broadcast to subscribers.</p>
       </div>
-    
+
+      <!-- latest-release:start -->
+      <section class="release-latest" aria-labelledby="latest-release">
+        <h2 id="latest-release">Latest release</h2>
+        <div class="release">
+          <div class="release-head">
+            <time datetime="2026-09-30">30 Sep 2026</time>
+            <span class="release-version">v1.1</span>
+            <h3>A new host and a steadier daily message</h3>
+          </div>
+          <div class="release-body">
+            <dl class="release-changes">
+              <div>
+                <dt>Improved</dt>
+                <dd>The bot moved to a new hosting platform</dd>
+              </div>
+              <div>
+                <dt>Fixed</dt>
+                <dd>The daily rate message still goes out when the job starts a little late</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <a class="release-all" href="/releases/?project=exchange-rate-telegram-bot">See all Exchange Rate Telegram Bot releases</a>
+      </section>
+      <!-- latest-release:end -->
+
       <nav class="detail-next" aria-label="More projects">
         <a href="/projects/baseball-analytics-pipeline/" rel="prev"><span>Previous</span>Baseball Analytics Automation Pipeline</a>
         <a href="/projects/bc-fun-bet-automation/" rel="next"><span>Next</span>bc.fun Sports Bet Automation</a>

@@ -10,6 +10,7 @@ Checks that:
   - links that open a new tab have rel="noopener"
   - the homepage's featured projects match the top of /projects/
   - every project with a page is in the sitemap
+  - project pages show their newest release (_tools/latest_release.py)
   - CSS and JS links carry the current version (_tools/version_assets.py)
   - no em dashes
 """
@@ -20,6 +21,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 sys.dont_write_bytecode = True  # no __pycache__ folder in the repo
+from latest_release import latest, updated
 from version_assets import versioned
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -133,6 +135,11 @@ def main():
     featured, full = rows("/"), rows("/projects/")
     if not featured or featured != full[: len(featured)]:
         problems.append(f"index.html: featured projects {featured} do not match the top of /projects/ {full[:len(featured)]}")
+
+    for project, block in latest().items():
+        page = f"projects/{project}/index.html"
+        if updated(project, block) != (ROOT / page).read_text():
+            problems.append(f"{page}: latest release out of date, run python3 _tools/latest_release.py")
 
     for p in files("*.html") + files("*.css") + files("*.js"):
         for n, line in enumerate(p.read_text().splitlines(), 1):
