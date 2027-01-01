@@ -1935,8 +1935,10 @@ html:not(.js) .release-filter {
   font-size: 13px;
   color: var(--muted);
 }
-.release > summary {
+details.release {
   cursor: pointer;
+}
+.release > summary {
   list-style: none;
 }
 .release > summary::-webkit-details-marker {
@@ -1967,7 +1969,7 @@ html:not(.js) .release-filter {
 .release[open] .release-toggle::before {
   content: "\2212";
 }
-.release > summary:hover .release-toggle {
+details.release:hover .release-toggle {
   color: var(--highlight);
 }
 .release-body {

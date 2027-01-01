@@ -4,7 +4,8 @@
 
    One button per project. The choice goes in the address, such as
    /releases/?project=queue-guard, so project pages can link to it.
-   Opening and closing an entry is plain HTML (<details>).
+   The top row of an entry opens and closes it in plain HTML (<details>).
+   This makes the rest of the box do the same.
 ================================================================ */
 (function () {
   const buttons = [...document.querySelectorAll('[data-show]')];
@@ -25,4 +26,10 @@
   }));
 
   show(new URLSearchParams(location.search).get('project'));
+
+  releases.forEach((r) => r.addEventListener('click', (e) => {
+    if (e.target.closest('summary, a')) return; // these already do their own thing
+    if (String(getSelection()).trim()) return; // someone is selecting text to copy
+    r.open = !r.open;
+  }));
 })();
